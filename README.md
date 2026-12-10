@@ -5,7 +5,8 @@ Vanilla JS, tek dosya (`index.html`) + Supabase (veritabanı ve gerçek zamanlı
 
 ## Kurallar (kısaca)
 
-Her tur masaya tek bir kriz/olay kartı gelir. Belediye başkanı dışındaki herkes gizli oy verir; başkan yalnızca oy sayılarını görür ve kararı mühürler. Çoğunluğa uymazsa Toplumsal −2, Şüphe +4. Her rolün ayrıca tur başına teklif edilen kendi yetkileri vardır (eylem puanı).
+Her tur masaya tek bir kriz/olay kartı gelir. Belediye başkanı dışındaki herkes gizli oy verir; başkan yalnızca oy sayılarını görür ve kararı mühürler. Çoğunluğa uymazsa Toplumsal −2 ve kendisine Şüphe +4.
+Yolsuzluk şüphesi kişiseldir: kartın şüphesi mühürleyen başkana, yetkinin şüphesi kullanana (hedefli yetkide seçilen kişiye) yazılır. Değer veritabanında tutulmaz; `played_cards` ve `role_actions` kayıtlarından istemcide hesaplanır (`suspMap`). Her rolün ayrıca tur başına teklif edilen kendi yetkileri vardır (eylem puanı).
 Oylar ayrı tablo gerektirmesin diye `role_actions` içinde `action = 'oy:<seçenek>'` satırı olarak tutulur.
 
 ## Çalıştırma

@@ -404,6 +404,14 @@ body.is-demo .demo-badge{display:inline-block}
 .fx{font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;white-space:nowrap;font-variant-numeric:tabular-nums;border:1px solid}
 .fx.up{color:#1F6B41;border-color:rgba(46,133,83,.45);background:rgba(46,133,83,.08)}
 .fx.down{color:#A42C21;border-color:rgba(200,55,42,.4);background:rgba(200,55,42,.07)}
+.srow{display:flex;align-items:center;gap:5px;margin-top:3px}
+.srow .sb{flex:1;height:4px;min-width:34px;background:var(--rule-2);border-radius:2px;overflow:hidden}
+.srow .sb i{display:block;height:100%;width:0;background:var(--ink-3);transition:width .4s}
+.srow em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:14px;text-align:right}
+.srow.hot .sb i{background:var(--ticari)}.srow.hot em{color:var(--ticari)}
+.tg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px 12px;background:rgba(233,169,28,.16);box-shadow:inset 3px 0 0 var(--konut);border-bottom:1px solid var(--rule-2);font-size:13px}
+.tg button{padding:6px 10px;border:1.5px solid var(--ink);border-radius:999px;background:var(--sheet);font-weight:700;font-size:13px}
+.tg button em{font-style:normal;font-weight:600;color:var(--ink-3);margin-left:2px}
 .votes{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--sanayi);color:#fff;font-variant-numeric:tabular-nums}
 .votes.none{background:transparent;color:var(--ink-3);border:1px solid var(--rule)}
 .vote-st{margin-top:14px;padding:10px 12px;border:1.5px dashed var(--sanayi);border-radius:var(--r);font-size:14px;color:var(--ink-2);background:rgba(107,85,160,.06)}
@@ -788,7 +796,7 @@ body.is-demo .demo-badge{display:inline-block}
     <button type="button" onclick="devDraw()">Bu turun kartı bu olsun</button>
     <button type="button" onclick="devBump(10)">Metrikler +10</button>
     <button type="button" onclick="devBump(-10)">Metrikler −10</button>
-    <button type="button" onclick="devSusp(20)">Şüphe +20</button>
+    <button type="button" onclick="devSusp(20)">Şüphem +20</button>
     <button type="button" onclick="devMoney(-200000)">Kasa −₺200 bin</button>
     <button type="button" onclick="scheduleBots()">Botları dürt</button>
     <button type="button" onclick="devSkipRound()">Turu atla</button>
@@ -829,7 +837,7 @@ body.is-demo .demo-badge{display:inline-block}
     <section class="sheet kasa" id="budget-row"></section>
 
     <section class="sheet susp susp-row">
-      <span class="nm">Yolsuzluk şüphesi</span>
+      <span class="nm">Senin şüphen</span>
       <div class="ticks" id="susp-b"></div>
       <span class="v" id="susp-v">0</span>
     </section>
@@ -1019,7 +1027,7 @@ const ACTIONS={
   police_chief:[
     {key:'devriye',label:'Gece devriyelerini artır',desc:'Sokaklar daha güvenli, mesai bütçesi şişer.',ep:1,fx:{security:3,treasury:-15000}},
     {key:'operasyon',label:'Büyük asayiş operasyonu',desc:'Suç düşer, mahallede gerginlik artar.',ep:2,fx:{security:6,social:-3,treasury:-20000}},
-    {key:'dosya_kapat',label:'Soruşturma dosyasını kapat',desc:'Şüpheler söner, polise güven azalır.',ep:2,corr:true,fx:{suspicion:-12,security:-3}},
+    {key:'dosya_kapat',target:true,label:'Soruşturma dosyasını kapat',desc:'Seçtiğin kişinin (ya da kendinin) dosyasını rafa kaldırırsın.',ep:2,corr:true,fx:{suspicion:-12,security:-3}},
     {key:'devriye_kis',label:'Devriye bütçesini kıs',desc:'Kasa rahatlar, geceleri sokaklar tenhalaşır.',ep:1,fx:{security:-3,treasury:25000}},
     {key:'trafik_denetimi',label:'Sıkı trafik denetimi',desc:'Kazalar azalır, sürücüler ceza yazılmasına kızar.',ep:1,fx:{transport:2,security:1,social:-1}},
     {key:'toplum_polisligi',label:'Toplum polisliği başlat',desc:'Polis mahalleliyle çay içer, güven artar.',ep:2,fx:{security:3,social:2,treasury:-20000}},
@@ -1033,12 +1041,12 @@ const ACTIONS={
     {key:'ozel_okul',label:'Özel okula bina tahsis et',desc:'Devlet okulunun binası özel okula kiralanır.',ep:1,corr:true,fx:{education:-2,treasury:15000,businessman_cash:50000,suspicion:5}},
   ],
   journalist:[
-    {key:'ifsa',label:'Yolsuzluk dosyası yayımla',desc:'Savcılık harekete geçer, halk öfkelenir.',ep:2,corr:true,fx:{suspicion:15,social:-2}},
-    {key:'olumlu',label:'Olumlu haber yap',desc:'Gündemi yumuşatırsın.',ep:1,fx:{social:3,suspicion:-5}},
+    {key:'ifsa',target:true,label:'Yolsuzluk dosyası yayımla',desc:'Seçtiğin kişi hakkında dosya yayımlarsın, halk öfkelenir.',ep:2,corr:true,fx:{suspicion:15,social:-2}},
+    {key:'olumlu',target:true,label:'Olumlu haber yap',desc:'Seçtiğin kişiyi (ya da kendini) aklayan bir haber yaparsın.',ep:1,fx:{social:3,suspicion:-5}},
     {key:'saglik_haberi',label:'Hastane skandalını duyur',desc:'Bakanlık el atar, mahalle tedirgin olur.',ep:1,fx:{health:3,social:-2}},
     {key:'egitim_dizisi',label:'Okulları anlatan haber dizisi',desc:'Öğretmenlere destek kampanyası başlar.',ep:1,fx:{education:2,social:1}},
     {key:'trafik_haberi',label:'Trafik çilesini manşete taşı',desc:'Belediye yollara el atar, okur sinirlenir.',ep:1,fx:{transport:2,social:-1}},
-    {key:'karalama',label:'Rakibi karala',desc:'Kanıtsız iddialar ortalığı karıştırır.',ep:1,corr:true,fx:{suspicion:8,social:-1}},
+    {key:'karalama',target:true,label:'Rakibi karala',desc:'Seçtiğin kişi hakkında kanıtsız iddialar yayarsın.',ep:1,corr:true,fx:{suspicion:8,social:-1}},
   ],
 };
 /* EP her tur yenilenir: oyuna EP_START ile başlarsın, her yeni turda +EP_GAIN kazanırsın, birikim rolün EP sınırını (ROLES[].ep) aşamaz */
@@ -1049,7 +1057,8 @@ function offersFor(pid,roleKey,round){
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
   return pool.slice(0,OFFER_N);
 }
-const findAction=key=>Object.values(ACTIONS).flat().find(a=>a.key===key);
+const actKey=k=>String(k||'').split('@')[0],actTarget=k=>String(k||'').split('@')[1]||null;
+const findAction=key=>Object.values(ACTIONS).flat().find(a=>a.key===actKey(key));
 /* Oyuncu sayısı arttıkça kişi başı kart azalır; deste 24 kart */
 const cpp=n=>n<=3?6:n===4?5:4;
 /* Dönem uzunluğu: kurucu seçer, rooms.rounds'ta durur. Eski odalarda (rounds boş) oyuncu sayısına göre cpp kullanılır. */
@@ -1442,10 +1451,11 @@ if(NATIVE)plug('App')?.addListener('backButton',()=>{
 const HELP=[
   ['İlçeyi birlikte yönetiyorsunuz','Masadaki herkes aynı ilçede farklı bir makamda oturur: belediye başkanı, sağlık müdürü, iş insanı ve diğerleri. Halk konforu; sağlık, eğitim, güvenlik, ulaşım ve toplumsal skorların ağırlıklı ortalamasıdır.'],
   ['Her tur tek gündem, gizli oylama','Her turda masaya tek bir kriz ya da olay kartı gelir. Başkan dışındaki herkes seçeneklerden birine gizli oy verir. Kimin ne oy verdiği hiçbir zaman açıklanmaz, yalnızca oy sayıları görünür.'],
-  ['Son sözü başkan söyler','Belediye başkanı oy dağılımını görür ve kararı mühürler. Çoğunluğa uymak zorunda değildir, ama meclisi çiğnerse halkın güveni düşer ve şüphe artar.'],
+  ['Son sözü başkan söyler','Belediye başkanı oy dağılımını görür ve kararı mühürler. Çoğunluğa uymak zorunda değildir, ama meclisi çiğnerse halkın güveni düşer ve kendi şüphesi artar.'],
   ['Yetkilerini kullan','Her tur rolüne özel üç yetki teklif edilir. Eylem puanınla istediğini kullanırsın; her yeni turda puan kazanırsın. Yetkiler oylamaya girmez: kendi makamının gücüdür. Kullanmak için iki kez dokun.'],
+  ['Herkesin şüphesi kendine','Yolsuzluk şüphesi kişiseldir. Kirli bir kartın şüphesi kararı mühürleyen başkana, kirli bir yetkinin şüphesi kullanana yazılır. Gazeteci ve emniyet müdürü başkalarının şüphesini artırıp azaltabilir. Her tur herkesin şüphesi biraz söner.'],
   ['Gizli görevin','Başta üç dosyadan birini seçersin. Görevini kimse bilmez: şehri kurtarmak da, bir alanı çökertmek de görev olabilir. Görevim düğmesindeki nokta yeşilse oyun şimdi bitse kazanırdın.'],
-  ['Dönem nasıl biter','Son turun kararı verilince dönem kapanır ve tüm görevler açılır. Belediye kasası eksiye düşerse iflas, yolsuzluk şüphesi 100 olursa savcılık soruşturması oyunu erkenden bitirir.'],
+  ['Dönem nasıl biter','Son turun kararı verilince dönem kapanır ve tüm görevler açılır. Belediye kasası eksiye düşerse iflas, biri hakkındaki şüphe 100 olursa savcılık soruşturması oyunu erkenden bitirir ve o kişi görevini kaybeder.'],
 ];
 let helpI=0;
 function renderHelp(){
@@ -1725,7 +1735,7 @@ function devbarShow(){
 const devRpc=d=>sb.rpc('apply_card_effects',{p_room:S.roomId,p_delta:d,p_corruption:true}).then(()=>refreshGS());
 window.devDraw=()=>{const c=S.cardMap?.[$('dev-card').value];if(c){S.devCard=c.id;renderRound();openAgenda()}};
 window.devBump=v=>devRpc({health:v,education:v,security:v,transport:v,social:v});
-window.devSusp=v=>devRpc({suspicion:v});
+window.devSusp=async v=>{await dbPost('role_actions',{room_id:S.roomId,player_id:S.playerId,action:`${SUSP_REC}${v}@${S.playerId}`,cost:1,round:curRound()});await checkEnd();await refreshFeed()};
 window.devMoney=v=>devRpc({treasury:v});
 window.devEnd=()=>dbPatch('rooms',{id:S.roomId},{status:'ended'});
 /* Turu atla: geride kalan herkes (sen dahil) bu turun kartını otomatik oynar; n>1 ise o kadar tur ilerler, son kart hep elle oynanır */
@@ -1739,7 +1749,7 @@ window.devSkipRound=async function(n=1){
       if(roundOver()||S.ended||(n>1&&r>=k))break;
       const card=roundCard(r),dec=decider(),voted=new Set(votesFor(r).map(v=>v.pid));
       for(const p of voters()){if(voted.has(p.id))continue;
-        await castVote(p.id,r,botChoose(card,ms.find(x=>x.id===p.secret_mission_id))??0)}
+        await castVote(p.id,r,botChoose(card,ms.find(x=>x.id===p.secret_mission_id),false)??0)}
       await loadActs();
       const t=tally(r,card),opt=hasOpts(card)?t.indexOf(Math.max(...t)):null;
       await resolveRound(card,opt,dec.id,r);moved++;
@@ -1879,19 +1889,26 @@ async function assignBotMissions(){
   for(const b of BOTS){b.mission=all.pop();await dbPatch('players',{id:b.id},{secret_mission_id:b.mission.id})}
 }
 /* Bir etkinin görev yönünde mi ters yönde mi olduğunu ölçer (pozitif = göreve yarar) */
-function missionGain(fx,mission){
+/* mine: etkideki şüphe bana mı yazılıyor? (başkan mühürlerken evet, oy veren için hayır) */
+function missionGain(fx,mission,mine=true){
   if(!mission)return 0;const m=mission.target_metric,dir=mission.target_direction==='above'?1:-1;
+  if(m==='suspicion')return(fx.suspicion||0)*(mine?-1:1);
   const v=m==='overall'?COMFORT.reduce((a,c)=>a+c.w*(fx[c.key]||0),0):m==='treasury'?(fx.treasury||0)/10000:(fx[m]||0);
   return v*dir;
 }
-function botChoose(card,mission){
+/* Başkasına yazılan şüphe, yetkiyi kullananın kendi hesabına girmez */
+const selfFx=a=>a.target&&a.fx.suspicion>0?{...a.fx,suspicion:0}:a.fx;
+const actGain=(a,mission)=>mission?.target_metric==='suspicion'?(a.target?Math.abs(a.fx.suspicion||0):-(a.fx.suspicion||0)):missionGain(selfFx(a),mission);
+function botChoose(card,mission,mine=true){
   const opts=card.options||[];if(!opts.length)return null;
   if(!mission||Math.random()<.3)return Math.floor(Math.random()*opts.length);
-  const m=mission.target_metric,dir=mission.target_direction==='above'?1:-1;let best=0,bs=-Infinity;
-  opts.forEach((o,i)=>{const e=o.effects||{};let s;
-    if(m==='overall')s=COMFORT.reduce((a,c)=>a+c.w*(e[c.key]||0),0);else if(m==='treasury')s=(o.cost||0)/10000;else s=e[m]||0;
-    s=s*dir+Math.random()*2;if(s>bs){bs=s;best=i}});
+  let best=0,bs=-Infinity;
+  opts.forEach((o,i)=>{const s=missionGain({...(o.effects||{}),treasury:o.cost||0},mission,mine)+Math.random()*2;if(s>bs){bs=s;best=i}});
   return best;
+}
+function botPickAct(opts,mission){
+  if(!mission||Math.random()<.3)return opts[Math.floor(Math.random()*opts.length)];
+  let best=opts[0],bs=-Infinity;opts.forEach(a=>{const s=actGain(a,mission)+Math.random()*2;if(s>bs){bs=s;best=a}});return best;
 }
 async function botMaybeAct(b){
   if(!S.actionsOK||S.ended||Math.random()<.4)return;
@@ -1899,10 +1916,13 @@ async function botMaybeAct(b){
   await syncRound();
   const st=epState(b.id,me.role);
   const opts=offersFor(b.id,me.role,st.round).filter(a=>a.ep<=st.left);if(!opts.length)return;
-  const i=botChoose({options:opts.map(o=>({effects:o.fx,cost:o.fx.treasury||0}))},b.mission);
-  if(missionGain(opts[i].fx,b.mission)<0)return;
+  const pick=botPickAct(opts,b.mission),i=opts.indexOf(pick);
+  if(actGain(pick,b.mission)<0)return;
   const room=(await dbGet('rooms',{id:S.roomId}))[0];if(!room||room.status==='ended')return;
-  await performAction(opts[i],b.id,st.round);
+  // Hedefli yetki: karalarken en şüpheli rakibi, aklarken kendini seçer
+  let target=null;
+  if(opts[i].target){const m=suspMap();target=opts[i].fx.suspicion<0?b.id:(S.players||[]).filter(p=>p.id!==b.id).sort((x,y)=>(m[y.id]||0)-(m[x.id]||0))[0]?.id||null}
+  await performAction(opts[i],b.id,st.round,target);
 }
 /* Botlar: oy hakkı olanlar gizli oyunu verir; başkan bot ise bütün oylar gelince kararı mühürler */
 function scheduleBots(){
@@ -1915,7 +1935,7 @@ function scheduleBots(){
       try{
         await syncRound();
         if(!S.ended&&curRound()===r&&!votesFor(r).some(v=>v.pid===b.id)){
-          await castVote(b.id,r,botChoose(card,b.mission)??0);await botMaybeAct(b);await refreshGS();await refreshFeed();
+          await castVote(b.id,r,botChoose(card,b.mission,false)??0);await botMaybeAct(b);await refreshGS();await refreshFeed();
         }
       }catch(e){console.warn('bot',e)}
       b.busy=false;
@@ -2028,9 +2048,7 @@ function renderGS(gs,prev){
   }).join('');
   $('budget-row').innerHTML=`<div><div class="lbl">Belediye kasası</div><div class="amt ${gs.treasury<0?'neg':''}">${money(gs.treasury)}</div></div>
     <div><div class="lbl">İş insanının nakdi</div><div class="amt">${money(gs.businessman_cash)}</div></div>`;
-  const sv=gs.suspicion||0;
-  $('susp-b').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<Math.round(sv/5)?'on':''}"></i>`).join('');
-  $('susp-v').textContent=sv;
+  renderSusp();
   const cv=$('game-plan'),changed=new Set(prev?COMFORT.map(c=>c.key).filter(k=>gs[k]!==prev[k]):[]);
   if(prev&&gs.treasury!==prev.treasury)changed.add('treasury');
   drawPlan(cv,S.selectedCity,gs,{flash:changed});live(cv,S.selectedCity,gs);
@@ -2038,7 +2056,7 @@ function renderGS(gs,prev){
     COMFORT.forEach(c=>{const d=gs[c.key]-prev[c.key];if(d)floatAt('game-plan',c.key,signed(d),d>0)});
     const dt=gs.treasury-prev.treasury;if(dt)floatAt('game-plan','treasury',(dt>0?'+':'−')+'₺'+Math.round(Math.abs(dt)/1000)+'b',dt>0);
   }
-  if(S.myMission){const ok=missionWon(S.myMission,gs),ch=$('mission-chip');
+  if(S.myMission){const ok=missionWon(S.myMission,gs,S.playerId),ch=$('mission-chip');
     ch.classList.toggle('on-track',ok);ch.classList.toggle('off-track',!ok);
     ch.setAttribute('aria-label',`Görevim: ${ok?'şu an hedeftesin':'henüz hedefte değilsin'}`)}
   clearTimeout(flashT);if(changed.size)flashT=setTimeout(()=>drawPlan(cv,S.selectedCity,S.gameState),1100);
@@ -2051,8 +2069,10 @@ function renderPlayers(pl){
   /*DEV-START*/if(S.dev)devPovOptions();/*DEV-END*/
   $('pbar').innerHTML=pl.map(p=>{
     const r=ROLES.find(x=>x.key===p.role),me=p.id===S.playerId;
-    return`<div class="pchip${me?' me':''}"><div class="ic" style="background:${r?.color||C.ink3}">${r?ICON[r.key]:esc(p.name[0])}</div><div><b>${esc(p.name)}</b><small>${esc(r?.name||'Rol bekleniyor')}</small></div></div>`;
+    return`<div class="pchip${me?' me':''}" data-pid="${p.id}"><div class="ic" style="background:${r?.color||C.ink3}">${r?ICON[r.key]:esc(p.name[0])}</div><div><b>${esc(p.name)}</b><small>${esc(r?.name||'Rol bekleniyor')}</small>
+      ${S.corruption===false?'':`<span class="srow" title="Yolsuzluk şüphesi"><span class="sb"><i></i></span><em>0</em></span>`}</div></div>`;
   }).join('');
+  renderSusp();
 }
 
 /* ═════ KART MANTIĞI ═════ */
@@ -2078,17 +2098,44 @@ const taxFor=(cityKey=S.selectedCity)=>(CITIES[cityKey]||CITIES.karadut).tax;
 let WEAR_N=2;
 const randWear=()=>[...COMFORT.map(c=>c.key)].sort(()=>Math.random()-.5).slice(0,WEAR_N);
 function upkeep(d,wear){
-  d.treasury=(d.treasury||0)+taxFor();d.suspicion=(d.suspicion||0)-SUSP_DECAY;
+  d.treasury=(d.treasury||0)+taxFor();
   (wear||[]).forEach(k=>d[k]=(d[k]||0)-1);return d;
 }
 
 /* ═════ MECLİS TURU ═════
    Her tur masaya tek kart gelir. Başkan dışındaki herkes gizli oy verir, başkan oy dağılımını görüp kararı mühürler.
    Kart sırası oda kimliğinden türetilir (herkes aynı kartı görür). Oylar role_actions tablosunda 'oy:<seçenek>' kaydıdır. */
-const VOTE='oy:';
+const VOTE='oy:',SUSP_REC='sp:';
 const isVote=a=>typeof a?.action==='string'&&a.action.startsWith(VOTE);
-const realActs=()=>(S.acts||[]).filter(a=>!isVote(a));
+const isSys=a=>typeof a?.action==='string'&&(a.action.startsWith(VOTE)||a.action.startsWith(SUSP_REC));
+const realActs=()=>(S.acts||[]).filter(a=>!isSys(a));
 const OVERRIDE_FX={social:-2,suspicion:4};
+/* Kişisel şüphe: herkesin kendi barı var. Değer veritabanında tutulmaz, karar ve yetki kayıtlarından sırayla hesaplanır:
+   kartın şüphesi kararı mühürleyen başkana, yetkinin şüphesi kullanana (hedefli yetkide seçilen kişiye) yazılır; her tur herkesten SUSP_DECAY söner. */
+function suspMap(){
+  const m={};(S.players||[]).forEach(p=>m[p.id]=0);
+  const add=(id,v)=>{if(v&&id in m)m[id]=clamp(m[id]+v)};
+  const ev=[...(S.played||[]).map((p,i)=>({t:p.played_at,p,i})),...(S.acts||[]).filter(a=>!isVote(a)).map(a=>({t:a.created_at,a}))]
+    .sort((x,y)=>x.t<y.t?-1:x.t>y.t?1:0);
+  for(const{p,i,a}of ev){
+    if(p){const c=S.cardMap?.[p.card_id];if(c){
+        add(p.player_id,(deltasFor(c,p.chosen_option).suspicion||0)+(isOverride(tally(i+1,c),p.chosen_option)?OVERRIDE_FX.suspicion:0))}
+      Object.keys(m).forEach(id=>add(id,-SUSP_DECAY));
+    }else if(a.action.startsWith(SUSP_REC)){add(actTarget(a.action),+a.action.slice(SUSP_REC.length).split('@')[0])}
+    else{const d=findAction(a.action);if(d?.fx.suspicion)add(d.target?(actTarget(a.action)||a.player_id):a.player_id,d.fx.suspicion)}
+  }
+  return m;
+}
+const suspOf=pid=>S.corruption===false?0:(suspMap()[pid]||0);
+const noSusp=d=>{const x={...d};delete x.suspicion;return x};
+function renderSusp(){
+  if(S.corruption===false)return;
+  const m=suspMap(),sv=m[S.playerId]||0;S.susp=m;
+  $('susp-b').innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<Math.round(sv/5)?'on':''}"></i>`).join('');
+  $('susp-v').textContent=sv;
+  document.querySelectorAll('#pbar .pchip').forEach(el=>{const v=m[el.dataset.pid]||0,sb=el.querySelector('.sb');
+    if(sb){sb.firstElementChild.style.width=v+'%';sb.nextElementSibling.textContent=v;sb.parentElement.classList.toggle('hot',v>=60)}});
+}
 function buildDeck(){
   const d=[...(S.cards||[])].sort((a,b)=>a.id<b.id?-1:1),r=rng('deste|'+S.roomId);
   for(let i=d.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
@@ -2112,7 +2159,7 @@ function votesFor(round){
 }
 function tally(round,card){const t=(card?.options||[]).map(()=>0);votesFor(round).forEach(v=>{if(t[v.opt]!=null)t[v.opt]++});return t}
 const isOverride=(t,opt)=>opt!=null&&t.some(n=>n>0)&&(t[opt]||0)<Math.max(...t);
-async function syncRound(){S.played=await dbGet('played_cards',{room_id:S.roomId});await loadActs()}
+async function syncRound(){S.played=(await dbGet('played_cards',{room_id:S.roomId})).sort((a,b)=>a.played_at<b.played_at?-1:1);await loadActs()}
 async function castVote(playerId,round,opt){
   await dbPost('role_actions',{room_id:S.roomId,player_id:playerId,action:VOTE+opt,cost:1,round});
 }
@@ -2122,7 +2169,8 @@ async function resolveRound(card,opt,deciderId,round,wear=randWear()){
   // Etkiler veritabanında tek UPDATE ile uygulanır
   const d=upkeep(deltasFor(card,opt),wear);
   if(isOverride(tally(round,card),opt))for(const[k,v]of Object.entries(OVERRIDE_FX))d[k]=(d[k]||0)+v;
-  const{error}=await sb.rpc('apply_card_effects',{p_room:S.roomId,p_delta:d,p_corruption:!!S.corruption});
+  // Şüphe kişiseldir, kayıtlardan hesaplanır; veritabanındaki ortak değere yazılmaz
+  const{error}=await sb.rpc('apply_card_effects',{p_room:S.roomId,p_delta:noSusp(d),p_corruption:false});
   if(error)throw new Error(error.message);
   await dbPost('played_cards',{room_id:S.roomId,card_id:card.id,chosen_option:opt,player_id:deciderId});
   S.devCard=null;
@@ -2133,7 +2181,9 @@ async function checkEnd(){
   const gs=(await dbGet('game_state',{room_id:S.roomId}))[0];
   const played=await dbGet('played_cards',{room_id:S.roomId});
   const pl=await dbGet('players',{room_id:S.roomId});
-  if(played.length>=roomRounds(room,pl.length)||pl.length<2||gs.treasury<0||(S.corruption&&gs.suspicion>=100))
+  S.players=[...pl].sort((a,b)=>a.joined_at<b.joined_at?-1:1);S.played=played.sort((a,b)=>a.played_at<b.played_at?-1:1);await loadActs();
+  const busted=S.corruption&&Object.values(suspMap()).some(v=>v>=100);
+  if(played.length>=roomRounds(room,pl.length)||pl.length<2||gs.treasury<0||busted)
     await dbPatch('rooms',{id:S.roomId},{status:'ended'});
 }
 
@@ -2157,7 +2207,7 @@ async function refreshFeed(){
       const d=findAction(a.action);if(!d)return'';
       const me=a.player_id===S.playerId,pl=names[a.player_id],r=ROLES.find(x=>x.key===pl?.role);
       const nm=me?'Sen':esc(pl?.name||'Bir oyuncu');
-      return`<div class="fi act-fi"><div class="no">Yetki<b>${a.cost}</b></div><div class="tx"><b>${nm}</b>${r?` (${esc(r.name)})`:''} yetkisini kullandı: <q>${esc(d.label)}</q>.${fxChips(d.fx,true)}</div></div>`;
+      return`<div class="fi act-fi"><div class="no">Yetki<b>${a.cost}</b></div><div class="tx"><b>${nm}</b>${r?` (${esc(r.name)})`:''} yetkisini kullandı: <q>${esc(d.label)}</q>.${d.target&&actTarget(a.action)?` Hedef: <b>${actTarget(a.action)===S.playerId?'sen':esc(names[actTarget(a.action)]?.name||'ayrılan oyuncu')}</b>.`:''}${fxChips(d.fx,true)}</div></div>`;
     }
     const c=S.cardMap?.[p.card_id];if(!c)return'';
     const me=p.player_id===S.playerId,nm=me?'Sen':esc(names[p.player_id]?.name||'Başkan');
@@ -2166,7 +2216,8 @@ async function refreshFeed(){
     return`<div class="fi ${c.type}"><div class="no">Tur<b>${i+1}</b></div><div class="tx"><b>${esc(c.title)}</b>. ${me?'Son sözü sen söyledin':nm+' son sözü söyledi'}: <q>${esc(opt?.label||'deftere işlendi')}</q>.
       <span class="vote-line">${tt?`Meclis oyu: ${tt}.`:'Oy kullanılmadı.'}${ov?' <b class="ovr">Başkan çoğunluğa uymadı.</b>':''}</span>${fxChips(fx,true)}</div></div>`;
   }).reverse().join(''):'<div class="feed-empty">Henüz karar alınmadı. Gündemi açıp ilk oylamayı başlatın.</div>';
-  renderRound();
+  renderRound();renderSusp();
+  if(S.myMission&&S.gameState){const ok=missionWon(S.myMission,S.gameState,S.playerId),ch=$('mission-chip');ch.classList.toggle('on-track',ok);ch.classList.toggle('off-track',!ok)}
   if(agendaOpen())renderAgenda();
   // Yeni tur başladıysa gündem kendiliğinden açılır
   const r=roundOver()?0:curRound();
@@ -2206,41 +2257,46 @@ function renderActs(){
   if(!S.actionsOK||!S.myRole){box.hidden=true;return}
   box.hidden=false;
   const st=epState(S.playerId,S.myRole.key),offers=offersFor(S.playerId,S.myRole.key,st.round);
-  const usedKeys=new Set((S.acts||[]).filter(a=>a.player_id===S.playerId&&(a.round||1)===st.round).map(a=>a.action));
+  const usedKeys=new Set(realActs().filter(a=>a.player_id===S.playerId&&(a.round||1)===st.round).map(a=>actKey(a.action)));
+  const sm=S.corruption===false?{}:suspMap();
   $('acts-h').textContent=`Tur ${st.round} yetkileri`;
   $('ep-meter').innerHTML=`<span>EP <b>${st.left}/${st.cap}</b></span>`+Array.from({length:st.cap},(_,i)=>`<i class="${i<st.left?'on':''}"></i>`).join('');
   $('act-list').innerHTML=offers.map(a=>{
-    const armed=S.armed===a.key,used=usedKeys.has(a.key),off=used||a.ep>st.left||S.ended||S.actBusy;
+    const armed=S.armed===a.key,used=usedKeys.has(a.key),off=used||a.ep>st.left||S.ended||S.actBusy,tg=a.target&&S.corruption!==false;
+    const picker=armed&&tg?`<div class="tg"><span>Kime?</span>${(S.players||[]).filter(p=>a.fx.suspicion<0||p.id!==S.playerId).map(p=>
+      `<button type="button" onclick="useAction('${a.key}','${p.id}')">${p.id===S.playerId?'Kendine':esc(p.name)} <em>${sm[p.id]||0}</em></button>`).join('')}</div>`:'';
     return`<button type="button" class="act${armed?' armed':''}" ${off?'disabled':''} onclick="useAction('${a.key}')">
-      <span class="al">${esc(a.label)}</span><span class="ae">${used?'Bu tur kullanıldı':armed?'Onaylamak için tekrar dokun':`${a.ep} EP`}</span>
-      <span class="ad">${esc(a.desc)}</span>${fxChips(a.fx,true)}</button>`;
-  }).join('')+`<p class="act-note">Yetkiler her tur havuzdan yeniden çekilir. Her yeni turda +${EP_GAIN} EP kazanırsın, en fazla ${st.cap} birikir.</p>`;
+      <span class="al">${esc(a.label)}</span><span class="ae">${used?'Bu tur kullanıldı':armed?(tg?'Aşağıdan hedef seç':'Onaylamak için tekrar dokun'):`${a.ep} EP`}</span>
+      <span class="ad">${esc(a.desc)}</span>${fxChips(a.fx,true)}</button>${picker}`;
+  }).join('')+`<p class="act-note">Yetkiler her tur havuzdan yeniden çekilir. Her yeni turda +${EP_GAIN} EP kazanırsın, en fazla ${st.cap} birikir.${S.corruption===false?'':' Yetkinin şüphesi sana yazılır; hedefli yetkilerde seçtiğin kişiye.'}</p>`;
 }
 let armT;
-window.useAction=async function(key){
+window.useAction=async function(key,target=null){
   if(S.actBusy||S.ended)return;
-  if(S.armed!==key){
+  const a=findAction(key);if(!a)return;
+  const tg=a.target&&S.corruption!==false;
+  if(S.armed!==key||(tg&&!target)){
+    if(S.armed===key&&tg)return;
     S.armed=key;sfx('click');renderActs();
-    clearTimeout(armT);armT=setTimeout(()=>{S.armed=null;renderActs()},4000);return;
+    clearTimeout(armT);armT=setTimeout(()=>{S.armed=null;renderActs()},tg?9000:4000);return;
   }
   clearTimeout(armT);S.armed=null;
-  const a=findAction(key);if(!a)return;
   S.actBusy=true;renderActs();
   try{
     await syncRound();
     const st=epState(S.playerId,S.myRole.key);
     if(!offersFor(S.playerId,S.myRole.key,st.round).some(x=>x.key===a.key)){toast('Bu yetki artık teklif edilmiyor, yeni tura geçildi.','error');return}
     if(st.left<a.ep){toast('Bu yetki için eylem puanın yetmiyor.','error');return}
-    await performAction(a,S.playerId,st.round);
+    await performAction(a,S.playerId,st.round,tg?target:null);
     sfx('stamp');toast(`Yetki kullanıldı: ${a.label}.`,'success');
     await refreshGS();await refreshFeed();
   }catch(e){toast('Yetki kullanılamadı: '+e.message,'error')}
   finally{S.actBusy=false;renderActs()}
 };
-async function performAction(a,playerId,round=1){
-  const{error}=await sb.rpc('apply_card_effects',{p_room:S.roomId,p_delta:a.fx,p_corruption:!!S.corruption});
+async function performAction(a,playerId,round=1,target=null){
+  const{error}=await sb.rpc('apply_card_effects',{p_room:S.roomId,p_delta:noSusp(a.fx),p_corruption:false});
   if(error)throw new Error(error.message);
-  await dbPost('role_actions',{room_id:S.roomId,player_id:playerId,action:a.key,cost:a.ep,round});
+  await dbPost('role_actions',{room_id:S.roomId,player_id:playerId,action:a.target&&target?`${a.key}@${target}`:a.key,cost:a.ep,round});
   await checkEnd();
 }
 
@@ -2272,7 +2328,7 @@ function renderAgenda(){
     <span class="oc ${o.cost<0?'neg':o.cost>0?'pos':''}">${o.cost?signedMoney(o.cost):'₺0'}</span></button>`).join('')}</div>`;
   const who=mayor?'Son söz sende':`Son söz: ${esc(dec?.name||'başkan')}`;
   const status=mayor
-    ?`<div class="vote-st"><b>${vl.length}/${vs.length} gizli oy geldi.</b> ${enough?'Dağılım yukarıda. İstediğin seçeneği mühürle; çoğunluğa uymazsan Toplumsal −2'+(S.corruption?', Şüphe +4':'')+'.':'Herkes oyunu verince kararı mühürleyebilirsin.'}</div>`
+    ?`<div class="vote-st"><b>${vl.length}/${vs.length} gizli oy geldi.</b> ${enough?'Dağılım yukarıda. İstediğin seçeneği mühürle; çoğunluğa uymazsan Toplumsal −2'+(S.corruption?', sana Şüphe +4':'')+'.'+(S.corruption?' Kartın şüphesi mühürleyen sana yazılır.':''):'Herkes oyunu verince kararı mühürleyebilirsin.'}</div>`
     :voted?`<div class="vote-st"><b>Oyun sandıkta.</b> ${vl.length}/${vs.length} oy geldi. Kimin ne oy verdiğini kimse göremez; kararı ${esc(dec?.name||'başkan')} verecek.</div>`
     :`<div class="vote-st"><b>Gizli oylama.</b> Oyun yalnızca sayı olarak görünür. Kararı ${esc(dec?.name||'başkan')} verecek.</div>`;
   let btn;
@@ -2291,7 +2347,7 @@ function renderAgenda(){
       ${be?`<div class="budget-fx ${be<0?'neg':''}"><span>Belediye kasasına etkisi</span><b>${signedMoney(be)}</b></div>`:''}
       ${opts.length?`<div class="react-h">Olay oldu. Meclisin tepkisi ne olsun?</div>`:''}${list}${status}${btn}</div>`;
   }
-  cont.insertAdjacentHTML('beforeend',`<p class="upkeep">Tur akışı: kasaya <b>${signedMoney(taxFor())}</b> vergi girer, rastgele ${WEAR_N} alan <b>1 puan</b> yıpranır${S.corruption?', şüphe 1 puan söner':''}.</p>`);
+  cont.insertAdjacentHTML('beforeend',`<p class="upkeep">Tur akışı: kasaya <b>${signedMoney(taxFor())}</b> vergi girer, rastgele ${WEAR_N} alan <b>1 puan</b> yıpranır${S.corruption?', herkesin şüphesi 1 puan söner':''}.</p>`);
   modal.scrollTop=top;
 }
 window.pickOpt=function(i){
@@ -2320,35 +2376,42 @@ function closeCard(){$('card-overlay').classList.remove('open')}
 window.closeCardIfOutside=function(e){if(e.target.id==='card-overlay'&&!$('stamp').classList.contains('hit'))closeCard()};
 
 /* ═════ GÖREV PENCERESİ ═════ */
-function metricValue(key,gs){return key==='overall'?overall(gs):gs[key]}
+function metricValue(key,gs,pid=S.playerId){return key==='overall'?overall(gs):key==='suspicion'?suspOf(pid):gs[key]}
 /* Görev hedefleri ilçenin başlangıç değerine, tur sayısına (R) ve oyuncu sayısına (n) göre ayarlanır.
-   Eşik = a + b·R + c·R·n. d: başlangıca eklenen puan, ratio: kasanın başlangıca oranı, abs: mutlak değer (şüphe).
+   Eşik = a + b·R + c·R·n. d: başlangıca eklenen puan, ratio: kasanın başlangıca oranı, gap: en şüpheli rakiple aradaki şüphe farkı.
    Katsayılar tools/balance-sim.js ... fit ile her görev ~%40–50 tutacak şekilde uyduruldu. Kural yoksa DB'deki target_value kullanılır. */
 const MISSION_RULE={M01:{d:[-2.1,-.564,.26]},M02:{d:[-1.16,-.797,.202]},M03:{d:[-.59,-.326,.106]},M04:{d:[-.08,-.924,.116]},M05:{d:[1.41,1.475,.084]},
-  M06:{ratio:[1.061,-.0409,.0025]},M07:{abs:[1.66,-.123,.444],corr:true},M08:{d:[-2.15,-.537,.225]},M09:{d:[.97,.467,.082]}};
+  M06:{ratio:[1.061,-.0409,.0025]},M07:{gap:[10,-.7,.635],corr:true},M08:{d:[-2.15,-.537,.225]},M09:{d:[.97,.467,.082]}};
 const missionOk=m=>!MISSION_RULE[m?.code]?.corr||S.corruption!==false;
 function missionTarget(m,cityKey=S.selectedCity){
   const st=(CITIES[cityKey]||CITIES.karadut).start,r=MISSION_RULE[m.code];
   if(!r)return m.target_value;
   const n=Math.max(2,S.players?.length||S.maxPlayers||2),R=S.rounds||cpp(n),f=([a,b,c])=>a+b*R+c*R*n;
-  if(r.abs)return Math.max(5,Math.round(f(r.abs)));
+  if(r.gap)return Math.max(5,Math.round(f(r.gap)));
   if(r.ratio)return Math.round(st.treasury*f(r.ratio)/10000)*10000;
   return Math.max(0,Math.min(100,Math.round(metricValue(m.target_metric,st)+f(r.d))));
 }
 function missionText(m,cityKey=S.selectedCity){
   if(!m)return'';if(!MISSION_RULE[m.code])return m.win_condition;
+  if(MISSION_RULE[m.code].gap)return`Oyun sonunda en şüpheli rakibinin şüphesi seninkinden en az ${missionTarget(m,cityKey)} puan fazla olsun.`;
   const t=missionTarget(m,cityKey),st=(CITIES[cityKey]||CITIES.karadut).start,k=m.target_metric,up=m.target_direction==='above';
-  const name=k==='overall'?'Halk konforu':k==='treasury'?'Belediye kasası':k==='suspicion'?'Yolsuzluk şüphesi':METRIC[k];
+  const name=k==='overall'?'Halk konforu':k==='treasury'?'Belediye kasası':k==='suspicion'?'kendi şüphen':METRIC[k];
   const fmt=v=>k==='treasury'?money(v):v;
   const now=k==='suspicion'?'':` (başlangıç: ${fmt(metricValue(k,st))})`;
   return`Oyun sonunda ${name} ${fmt(t)} ${up?'veya üstünde':'veya altında'} olsun${now}.`;
 }
-function missionWon(m,gs){if(!m||!gs)return false;const v=metricValue(m.target_metric,gs),t=missionTarget(m);return m.target_direction==='above'?v>=t:v<=t}
+const isGap=m=>!!MISSION_RULE[m?.code]?.gap;
+function missionValue(m,gs,pid=S.playerId){
+  if(!isGap(m))return metricValue(m.target_metric,gs,pid);
+  const sm=S.corruption===false?{}:suspMap(),others=Object.entries(sm).filter(([id])=>id!==pid).map(([,v])=>v);
+  return(others.length?Math.max(...others):0)-(sm[pid]||0);
+}
+function missionWon(m,gs,pid=S.playerId){if(!m||!gs)return false;if(suspOf(pid)>=100)return false;const v=missionValue(m,gs,pid),t=missionTarget(m);return isGap(m)||m.target_direction==='above'?v>=t:v<=t}
 window.showMissionModal=function(){
   if(!S.myMission){toast('Bu oyunda gizli görev seçmedin.','error');return}
   const m=S.myMission;$('mm-title').textContent=m.title;$('mm-desc').textContent=m.description;$('mm-win-txt').textContent=missionText(m);
-  if(S.gameState){const v=metricValue(m.target_metric,S.gameState),ok=missionWon(m,S.gameState);
-    $('mm-now').innerHTML=`Şu anki değer: <b class="num">${m.target_metric==='treasury'?money(v):v}</b>, hedef <b class="num">${m.target_metric==='treasury'?money(missionTarget(m)):missionTarget(m)}</b>. ${ok?'Oyun şimdi bitse görevini başarırdın.':'Henüz hedefte değilsin.'}`}
+  if(S.gameState){const v=missionValue(m,S.gameState),ok=missionWon(m,S.gameState);
+    $('mm-now').innerHTML=`${isGap(m)?'Şu anki fark':'Şu anki değer'}: <b class="num">${m.target_metric==='treasury'?money(v):v}</b>, hedef <b class="num">${m.target_metric==='treasury'?money(missionTarget(m)):missionTarget(m)}</b>. ${ok?'Oyun şimdi bitse görevini başarırdın.':'Henüz hedefte değilsin.'}`}
   $('mission-overlay').classList.add('open');
 };
 window.closeMissionOverlay=function(e){if(!e||e.target.id==='mission-overlay')$('mission-overlay').classList.remove('open')};
@@ -2360,15 +2423,16 @@ async function showEnd(){
   const{data:pl}=await sb.from('players').select('*').eq('room_id',S.roomId).order('joined_at');
   const missions=await dbGet('secret_missions'),played=await dbGet('played_cards',{room_id:S.roomId});
   const city=CITIES[S.selectedCity]||CITIES.karadut,total=S.rounds||cpp(pl?.length||2),ov=overall(gs),ov0=overall(city.start);
+  S.players=pl||S.players;S.played=[...played].sort((a,b)=>a.played_at<b.played_at?-1:1);try{await loadActs()}catch(e){}
+  const SM=S.corruption?suspMap():{},bustedP=(pl||[]).filter(p=>(SM[p.id]||0)>=100);
   let reason='Dönem sona erdi';
   if(gs.treasury<0)reason='Belediye iflas etti';
-  else if(S.corruption&&gs.suspicion>=100)reason='Savcılık soruşturma başlattı';
+  else if(bustedP.length)reason=`Savcılık soruşturma açtı: ${bustedP.map(p=>p.id===S.playerId?'sen':p.name).join(', ')}`;
   else if(played.length<total)reason='Oyun erken bitti';
-  const res=(pl||[]).map(p=>{const m=missions.find(x=>x.id===p.secret_mission_id);return{p,m,won:missionWon(m,gs)}});
+  const res=(pl||[]).map(p=>{const m=missions.find(x=>x.id===p.secret_mission_id);return{p,m,won:missionWon(m,gs,p.id)}});
   const me=res.find(r=>r.p.id===S.playerId),winners=res.filter(r=>r.won);
   $('end-reason').textContent=reason;
   $('end-title').textContent=me?.won?'Görevini başardın':'Görevin tutmadı';
-  S.players=pl||S.players;S.played=[...played].sort((a,b)=>a.played_at<b.played_at?-1:1);try{await loadActs()}catch(e){}
   const ovN=S.played.filter((p,i)=>isOverride(tally(i+1,S.cardMap?.[p.card_id]),p.chosen_option)).length;
   const mayorP=(pl||[]).find(p=>p.role==='mayor');
   $('end-sub').textContent=`${city.name} ${played.length} turda yönetildi. `+(mayorP&&played.length?`Başkan ${mayorP.id===S.playerId?'olarak sen':mayorP.name}, ${played.length} kararın ${played.length-ovN} tanesinde meclisin çoğunluğuna uydu. `:'')+(winners.length?`Gizli görevini tamamlayan: ${winners.map(w=>w.p.id===S.playerId?'sen':w.p.name).join(', ')}.`:'Kimse gizli görevini tamamlayamadı.');
@@ -2376,13 +2440,13 @@ async function showEnd(){
   const row=(l,a,b,isMoney,cls='',lowGood=false)=>{const d=b-a,g=lowGood?-d:d,dc=g>0?'up':g<0?'down':'n';return`<tr class="${cls}"><td>${l}</td><td class="n">${isMoney?money(a):a}</td><td class="n">${isMoney?money(b):b}</td><td class="${dc}">${d?(isMoney?signedMoney(d):signed(d)):'±0'}</td></tr>`};
   $('end-metrics').innerHTML=`<thead><tr><th>Dönem raporu</th><th class="n">Başta</th><th class="n">Sonda</th><th class="n">Fark</th></tr></thead><tbody>`+
     row('Halk konforu',ov0,ov,false,'total')+COMFORT.map(c=>row(c.label,city.start[c.key],gs[c.key])).join('')+
-    row('Belediye kasası',city.start.treasury,gs.treasury,true)+(S.corruption?row('Şüphe',0,gs.suspicion||0,false,'',true):'')+'</tbody>';
+    row('Belediye kasası',city.start.treasury,gs.treasury,true)+'</tbody>';
   try{await loadActs()}catch(e){}
   const ST=computeStats(played,realActs(),pl||[],res);
   $('end-players').innerHTML=`<div class="sheet-h"><h3>Gizli görevler açıldı</h3></div>`+res.map(({p,m,won})=>{
     const r=ROLES.find(x=>x.key===p.role);
-    return`<div class="ep ${won?'win':'lose'}"><div class="nm">${esc(p.name)}${p.id===S.playerId?' (sen)':''}<small>${esc(r?.name||'')}</small></div>
-      <div class="res">${won?'BAŞARDI':'BAŞARAMADI'}</div><div class="ms"><b>${esc(m?.title||'Görev seçmedi')}</b>. ${esc(missionText(m))}${badgeHtml(ST.per[p.id]?.badges)}</div></div>`;
+    return`<div class="ep ${won?'win':'lose'}"><div class="nm">${esc(p.name)}${p.id===S.playerId?' (sen)':''}<small>${esc(r?.name||'')}${S.corruption?`, şüphe ${SM[p.id]||0}`:''}</small></div>
+      <div class="res">${won?'BAŞARDI':(SM[p.id]||0)>=100?'SORUŞTURMA':'BAŞARAMADI'}</div><div class="ms"><b>${esc(m?.title||'Görev seçmedi')}</b>. ${esc(missionText(m))}${badgeHtml(ST.per[p.id]?.badges)}</div></div>`;
   }).join('');
   renderHighlights(ST,pl||[]);
   saveResults(ST,res,gs);

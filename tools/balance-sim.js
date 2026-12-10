@@ -17,22 +17,23 @@ const N=+process.argv[3]||400,FIT=process.argv[4]==='fit';
       const st=CITIES[city].start,g={...st,suspicion:0};
       const ms=sh(missions.filter(missionOk)).slice(0,n);
       const roles=['mayor',...sh(ROLES.map(x=>x.key).filter(k=>k!=='mayor'))].slice(0,n);
-      const pl=roles.map((role,i)=>({role,m:ms[i],ep:EP_START,cap:ROLES.find(x=>x.key===role).ep}));
+      const pl=roles.map((role,i)=>({role,m:ms[i],s:0,ep:EP_START,cap:ROLES.find(x=>x.key===role).ep}));const sus=(P,v)=>{if(cor&&v)P.s=clamp(P.s+v)};
       const deck=[...sh(cards),...sh(cards)];let end='Dönem';
       for(let r=0;r<R;r++){
         const c=deck[r],t=c.options.map(()=>0);
-        pl.slice(1).forEach(P=>t[botChoose(c,P.m)]++);
+        pl.slice(1).forEach(P=>t[botChoose(c,P.m,false)]++);
         const maj=t.indexOf(Math.max(...t)),opt=Math.random()<.65?maj:botChoose(c,pl[0].m);
         const d=upkeep(deltasFor(c,opt),randWear());
         if(isOverride(t,opt))for(const[k,v]of Object.entries(OVERRIDE_FX))d[k]=(d[k]||0)+v;
-        apply(g,d,cor);
+        sus(pl[0],d.suspicion||0);delete d.suspicion;apply(g,d,false);pl.forEach(P=>sus(P,-SUSP_DECAY));
         for(const P of pl){
           if(r>0)P.ep=Math.min(P.cap,P.ep+EP_GAIN);
           if(Math.random()<.6){const opts=sh(actionsFor(P.role)).slice(0,OFFER_N).filter(a=>a.ep<=P.ep);
-            if(opts.length){const a=opts[botChoose({options:opts.map(o=>({effects:o.fx,cost:o.fx.treasury||0}))},P.m)];
-              if(missionGain(a.fx,P.m)>=0){P.ep-=a.ep;apply(g,a.fx,cor)}}}
+            if(opts.length){const a=botPickAct(opts,P.m);
+              if(actGain(a,P.m)>=0){P.ep-=a.ep;const sv=a.fx.suspicion||0;
+                const T=!a.target||sv<0?P:pl.filter(x=>x!==P).sort((x,y)=>y.s-x.s)[0];sus(T,sv);apply(g,noSusp(a.fx),false)}}}
         }
-        if(g.treasury<0){end='İflas';break}if(cor&&g.suspicion>=100){end='Soruşturma';break}
+        if(g.treasury<0){end='İflas';break}if(pl.some(P=>P.s>=100)){end='Soruşturma';break}
       }
       return{g,pl,end,st};
     }
@@ -42,8 +43,8 @@ const N=+process.argv[3]||400,FIT=process.argv[4]==='fit';
       for(let it=0;it<N;it++){
         const{g,pl,end,st}=game(city,n,R,cor);
         r.games++;r.end[end]=(r.end[end]||0)+1;r.ov+=overall(g);
-        pl.forEach(P=>{const m=P.m,c=m.code,k2=m.target_metric;r.mg[c]=(r.mg[c]||0)+1;if(missionWon(m,g))r.mw[c]=(r.mw[c]||0)+1;
-          const v=k2==='treasury'?g.treasury/st.treasury:k2==='suspicion'?g.suspicion:k2==='overall'?overall(g)-overall(st):g[k2]-st[k2];
+        pl.forEach(P=>{const m=P.m,c=m.code,k2=m.target_metric;r.mg[c]=(r.mg[c]||0)+1;const gap=Math.max(...pl.filter(x=>x!==P).map(x=>x.s))-P.s;const won=P.s>=100?false:k2==='suspicion'?gap>=missionTarget(m):missionWon(m,g);if(won)r.mw[c]=(r.mw[c]||0)+1;
+          const v=k2==='treasury'?g.treasury/st.treasury:k2==='suspicion'?gap:k2==='overall'?overall(g)-overall(st):g[k2]-st[k2];
           ((samples[c]=samples[c]||{})[R+'|'+n]=samples[c][R+'|'+n]||[]).push(v)});
       }
     }
@@ -53,7 +54,7 @@ const N=+process.argv[3]||400,FIT=process.argv[4]==='fit';
       for(let j=i+1;j<3;j++){const f=M[j][i]/M[i][i];for(let k=i;k<4;k++)M[j][k]-=f*M[i][k]}}
       const x=[0,0,0];for(let i=2;i>=0;i--){x[i]=(M[i][3]-M[i].slice(i+1,3).reduce((s,v,k)=>s+v*x[i+1+k],0))/M[i][i]}return x};
     const fit={};
-    for(const[c,by]of Object.entries(samples)){const m=missions.find(x=>x.code===c),q=m.target_direction==='above'?.56:.44;
+    for(const[c,by]of Object.entries(samples)){const m=missions.find(x=>x.code===c),q=(m.target_direction==='above'||c==='M07')?.56:.44;
       const pts=Object.entries(by).map(([k,a])=>{a.sort((x,y)=>x-y);const[R,n]=k.split('|').map(Number);return[[1,R,R*n],a[Math.floor(q*a.length)]]});
       const AtA=[[0,0,0],[0,0,0],[0,0,0]],Aty=[0,0,0];pts.forEach(([f,y])=>{for(let i=0;i<3;i++){Aty[i]+=f[i]*y;for(let j=0;j<3;j++)AtA[i][j]+=f[i]*f[j]}});
       fit[c]=solve3(AtA,Aty).map(v=>+v.toFixed(4))}
