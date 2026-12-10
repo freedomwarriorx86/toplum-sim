@@ -377,6 +377,15 @@ body.is-demo .demo-badge{display:inline-block}
 .fx{font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;white-space:nowrap;font-variant-numeric:tabular-nums;border:1px solid}
 .fx.up{color:#1F6B41;border-color:rgba(46,133,83,.45);background:rgba(46,133,83,.08)}
 .fx.down{color:#A42C21;border-color:rgba(200,55,42,.4);background:rgba(200,55,42,.07)}
+.votes{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--sanayi);color:#fff;font-variant-numeric:tabular-nums}
+.votes.none{background:transparent;color:var(--ink-3);border:1px solid var(--rule)}
+.vote-st{margin-top:14px;padding:10px 12px;border:1.5px dashed var(--sanayi);border-radius:var(--r);font-size:14px;color:var(--ink-2);background:rgba(107,85,160,.06)}
+.vote-st b{color:var(--ink)}
+.vote-st+.btn{margin-top:12px}
+.c-opt:disabled{cursor:default;opacity:.75}
+.c-opt.selected:disabled{opacity:1}
+.vote-line{display:block;margin-top:3px;font-size:13px;color:var(--ink-3)}
+.vote-line .ovr{color:var(--ticari)}
 .upkeep{margin:0 18px 18px;padding-top:10px;border-top:1px dashed var(--rule);font-size:13px;color:var(--ink-3)}
 .react-h{margin-top:16px;font-family:var(--display);font-weight:700;font-size:16px}
 .react-h+.opts{margin-top:8px}
@@ -762,7 +771,7 @@ body.is-demo .demo-badge{display:inline-block}
       <div class="round-row"><span id="round-lbl"></span><div class="round-pips" id="round-pips"></div></div>
       <button class="btn btn-konut" id="btn-draw" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 21h11a1 1 0 0 0 1-1V7"/></svg>
-        <span id="draw-txt">Gündemden kart çek</span>
+        <span id="draw-txt">Gündemi aç</span>
       </button>
     </div>
 
@@ -1043,11 +1052,9 @@ function showActTicker(a){
 }
 function showTicker(p){
   const c=S.cardMap?.[p.card_id];if(!c)return;
-  const who=esc((S.players||[]).find(x=>x.id===p.player_id)?.name||'Bir oyuncu');
+  const who=esc((S.players||[]).find(x=>x.id===p.player_id)?.name||'Başkan');
   const opt=(c.options||[])[p.chosen_option]||null;
-  $('ticker').innerHTML=c.type==='crisis'
-    ?`<span class="tag">Kriz</span><span><b>${who}</b> karar verdi: ${esc(c.title)}, ${esc(opt?.label||'')}</span>`
-    :`<span class="tag ev">Olay</span><span><b>${who}</b> bir olay açtı: ${esc(c.title)}${opt?`, tepkisi: ${esc(opt.label)}`:''}</span>`;
+  $('ticker').innerHTML=`<span class="tag${c.type==='crisis'?'':' ev'}">Karar</span><span><b>${who}</b> son sözü söyledi: ${esc(c.title)}${opt?`, ${esc(opt.label)}`:''}</span>`;
   $('ticker').classList.add('show');sfx('notify');
   clearTimeout(tickT);tickT=setTimeout(()=>$('ticker').classList.remove('show'),4200);
 }
@@ -1364,10 +1371,11 @@ if(NATIVE)plug('App')?.addListener('backButton',()=>{
 /* ═════ NASIL OYNANIR ═════ */
 const HELP=[
   ['İlçeyi birlikte yönetiyorsunuz','Masadaki herkes aynı ilçede farklı bir makamda oturur: belediye başkanı, sağlık müdürü, iş insanı ve diğerleri. Halk konforu; sağlık, eğitim, güvenlik, ulaşım ve toplumsal skorların ağırlıklı ortalamasıdır.'],
-  ['Kart çek, karar ver','Her turda herkes gündemden bir kart çeker. Kriz kartında üç seçenekten birini mühürlersin; olay kartı kendiliğinden işler. Masadaki herkes kartını oynamadan yeni tura geçilmez.'],
-  ['Yetkilerini kullan','Rolünün eylem puanı var. Oyun boyunca istediğin an özel yetkilere harcarsın; harcanan puan geri gelmez. Yetkiyi kullanmak için ona iki kez dokun.'],
+  ['Her tur tek gündem, gizli oylama','Her turda masaya tek bir kriz ya da olay kartı gelir. Başkan dışındaki herkes seçeneklerden birine gizli oy verir. Kimin ne oy verdiği hiçbir zaman açıklanmaz, yalnızca oy sayıları görünür.'],
+  ['Son sözü başkan söyler','Belediye başkanı oy dağılımını görür ve kararı mühürler. Çoğunluğa uymak zorunda değildir, ama meclisi çiğnerse halkın güveni düşer ve şüphe artar.'],
+  ['Yetkilerini kullan','Her tur rolüne özel üç yetki teklif edilir. Eylem puanınla istediğini kullanırsın; her yeni turda puan kazanırsın. Yetkiler oylamaya girmez: kendi makamının gücüdür. Kullanmak için iki kez dokun.'],
   ['Gizli görevin','Başta üç dosyadan birini seçersin. Görevini kimse bilmez: şehri kurtarmak da, bir alanı çökertmek de görev olabilir. Görevim düğmesindeki nokta yeşilse oyun şimdi bitse kazanırdın.'],
-  ['Dönem nasıl biter','Herkes kartlarını bitirince dönem kapanır ve tüm görevler açılır. Belediye kasası eksiye düşerse iflas, yolsuzluk şüphesi 100 olursa savcılık soruşturması oyunu erkenden bitirir.'],
+  ['Dönem nasıl biter','Son turun kararı verilince dönem kapanır ve tüm görevler açılır. Belediye kasası eksiye düşerse iflas, yolsuzluk şüphesi 100 olursa savcılık soruşturması oyunu erkenden bitirir.'],
 ];
 let helpI=0;
 function renderHelp(){
@@ -1497,6 +1505,7 @@ window.setMaxPlayers=function(n){
 };
 window.setRounds=function(r){lobbyRounds=r;sfx('click');renderLobbyControls()};
 window.toggleRole=function(k){
+  if(k==='mayor'){toast('Belediye Başkanı her oyunda olur: son kararı o verir.');return}
   if(lobbyRoles.has(k)){
     if(lobbyRoles.size<=lobbyMaxPlayers){toast(`${lobbyMaxPlayers} oyuncu için en az ${lobbyMaxPlayers} rol gerekli. Önce oyuncu sayısını azalt.`,'error');return}
     lobbyRoles.delete(k);
@@ -1507,7 +1516,7 @@ function renderLobbyControls(){
   $('count-seg').innerHTML=[2,3,4,5,6].map(n=>`<button type="button" role="radio" aria-checked="${n===lobbyMaxPlayers}" class="${n===lobbyMaxPlayers?'active':''}" onclick="setMaxPlayers(${n})">${n}</button>`).join('');
   $('count-note').textContent=`${lobbyMaxPlayers} kişilik masa`;
   $('len-seg').innerHTML=LENGTHS.map(l=>`<button type="button" role="radio" aria-checked="${l.r===lobbyRounds}" class="${l.r===lobbyRounds?'active':''}" onclick="setRounds(${l.r})">${l.label}</button>`).join('');
-  $('len-note').textContent=`${lobbyRounds} tur, toplam ${lobbyRounds*lobbyMaxPlayers} karar`;
+  $('len-note').textContent=`${lobbyRounds} tur, her tur bir gündem maddesi`;
   $('role-count').textContent=`${lobbyRoles.size}/6 rol seçili`;
   $('role-grid').innerHTML=ROLES.map(r=>`<button type="button" class="role-t" aria-pressed="${lobbyRoles.has(r.key)}" onclick="toggleRole('${r.key}')">
     <span class="ic" style="background:${r.color}">${ICON[r.key]}</span><span><b>${r.name}</b><small>${r.brief}</small></span><span class="ck"></span></button>`).join('');
@@ -1648,7 +1657,8 @@ $('btn-start').onclick=async()=>{
     const room=(await dbGet('rooms',{id:S.roomId}))[0];
     let pool=(room?.roles?.length?room.roles:BASE_ROLES).filter(k=>ROLES.some(r=>r.key===k));
     for(const r of ROLES){if(pool.length>=pl.length)break;if(!pool.includes(r.key))pool.push(r.key)}
-    pool=[...pool].sort(()=>Math.random()-.5);
+    // Başkan her masada bulunur; kalan koltuklara diğer roller rastgele dağıtılır
+    pool=['mayor',...pool.filter(k=>k!=='mayor').sort(()=>Math.random()-.5)].slice(0,pl.length).sort(()=>Math.random()-.5);
     for(let i=0;i<pl.length;i++)await dbPatch('players',{id:pl[i].id},{role:pool[i%pool.length]});
     if(useBots())await assignBotMissions();
     await dbPatch('rooms',{id:S.roomId},{status:'playing'});
@@ -1701,8 +1711,8 @@ function botChoose(card,mission){
 }
 async function botMaybeAct(b){
   if(!S.actionsOK||S.ended||Math.random()<.4)return;
-  const me=(await dbGet('players',{id:b.id}))[0];if(!me?.role)return;
-  await loadActs();S.played=await dbGet('played_cards',{room_id:S.roomId});
+  const me=(S.players||[]).find(p=>p.id===b.id);if(!me?.role)return;
+  await syncRound();
   const st=epState(b.id,me.role);
   const opts=offersFor(b.id,me.role,st.round).filter(a=>a.ep<=st.left);if(!opts.length)return;
   const i=botChoose({options:opts.map(o=>({effects:o.fx,cost:o.fx.treasury||0}))},b.mission);
@@ -1710,22 +1720,38 @@ async function botMaybeAct(b){
   const room=(await dbGet('rooms',{id:S.roomId}))[0];if(!room||room.status==='ended')return;
   await performAction(opts[i],b.id,st.round);
 }
+/* Botlar: oy hakkı olanlar gizli oyunu verir; başkan bot ise bütün oylar gelince kararı mühürler */
 function scheduleBots(){
+  if(S.ended||!S.roomId||roundOver())return;
+  const r=curRound(),card=roundCard(r),dec=decider();if(!card||!dec)return;
+  const voted=new Set(votesFor(r).map(v=>v.pid)),vs=voters();
   BOTS.forEach((b,i)=>{
-    if(b.busy||b.id===S.playerId)return;b.busy=true;
+    if(b.busy||b.id===S.playerId||voted.has(b.id)||!vs.some(p=>p.id===b.id))return;b.busy=true;
     setTimeout(async()=>{
       try{
-        if(S.ended||!S.roomId)return;
-        const pc=await dbGet('played_cards',{room_id:S.roomId});
-        if(pc.filter(p=>p.player_id===b.id).length>=myCpp())return;
-        const card=await pickCardFor(b.id);if(!card)return;
-        await applyCard(card,hasOpts(card)?botChoose(card,b.mission):null,b.id);
-        await botMaybeAct(b);
+        await syncRound();
+        if(!S.ended&&curRound()===r&&!votesFor(r).some(v=>v.pid===b.id)){
+          await castVote(b.id,r,botChoose(card,b.mission)??0);await botMaybeAct(b);await refreshGS();await refreshFeed();
+        }
       }catch(e){console.warn('bot',e)}
       b.busy=false;
-      try{if(S.ended||!S.roomId)return;const pc=await dbGet('played_cards',{room_id:S.roomId});const n=id=>pc.filter(p=>p.player_id===id).length;if(n(b.id)<n(S.playerId))scheduleBots()}catch(e){}
-    },1300+i*(BOTS.length>3?900:1400)+Math.random()*700);
+    },1200+i*(BOTS.length>3?800:1200)+Math.random()*900);
   });
+  const db=BOTS.find(b=>b.id===dec.id);
+  if(db&&!db.busy&&db.id!==S.playerId&&vs.every(p=>voted.has(p.id))){
+    db.busy=true;
+    setTimeout(async()=>{
+      try{
+        await syncRound();
+        if(!S.ended&&curRound()===r){
+          const t=tally(r,card),maj=t.indexOf(Math.max(...t));
+          const opt=!hasOpts(card)?null:Math.random()<.65?maj:(botChoose(card,db.mission)??maj);
+          await resolveRound(card,opt,db.id,r);await botMaybeAct(db);await refreshGS();await refreshFeed();
+        }
+      }catch(e){console.warn('bot başkan',e)}
+      db.busy=false;
+    },2200+Math.random()*1200);
+  }
 }
 
 /* ═════ ROL YAZISI ═════ */
@@ -1789,7 +1815,8 @@ async function enterGame(){
   $('city-banner-lbl').textContent=c.name;$('antet-sheet').textContent='Pafta '+c.sheet;
   document.querySelector('.susp-row').style.display=S.corruption?'grid':'none';
   const{data:cards}=await sb.from('cards').select('*');
-  S.cards=cards||[];S.cardMap=Object.fromEntries(S.cards.map(x=>[x.id,x]));
+  S.cards=cards||[];S.cardMap=Object.fromEntries(S.cards.map(x=>[x.id,x]));S.deck=buildDeck();
+  S._agendaRound=null;S._agendaFirst=false;S.devCard=null;window._card=null;
   S.acts=[];S.armed=null;S.actBusy=false;S.actionsOK=await probeActions();
   await refreshGS();await refreshFeed();requestAnimationFrame(redrawVisible);
   startRT(S.roomId,{acts:S.actionsOK,players:()=>refreshGS(),gs:()=>refreshGS(),rooms:()=>onRoomChange(),played:()=>refreshFeed(),
@@ -1861,19 +1888,58 @@ function fxChips(eff,withTreasury=false){
 /* Vergi geliri ve unutma: her oynanan kartla kasaya ilçenin büyüklüğüne göre sabit bir pay girer, uzun dönemlerde kasa kendiliğinden tükenmez */
 let SUSP_DECAY=1;
 const taxFor=(cityKey=S.selectedCity)=>(CITIES[cityKey]||CITIES.karadut).tax;
-/* Yıpranma: her kartla rastgele iki alan 1 puan kaybeder; aksi hâlde uzun dönemlerde skorlar hep yukarı kayar */
+/* Yıpranma: her tur rastgele alanlar 1 puan kaybeder; aksi hâlde uzun dönemlerde skorlar hep yukarı kayar */
 let WEAR_N=2;
 const randWear=()=>[...COMFORT.map(c=>c.key)].sort(()=>Math.random()-.5).slice(0,WEAR_N);
 function upkeep(d,wear){
   d.treasury=(d.treasury||0)+taxFor();d.suspicion=(d.suspicion||0)-SUSP_DECAY;
   (wear||[]).forEach(k=>d[k]=(d[k]||0)-1);return d;
 }
-async function applyCard(card,opt,playerId,wear=randWear()){
-  // Etkiler veritabanında tek UPDATE ile uygulanır; aynı anda oynanan kartlar birbirini ezmez
+
+/* ═════ MECLİS TURU ═════
+   Her tur masaya tek kart gelir. Başkan dışındaki herkes gizli oy verir, başkan oy dağılımını görüp kararı mühürler.
+   Kart sırası oda kimliğinden türetilir (herkes aynı kartı görür). Oylar role_actions tablosunda 'oy:<seçenek>' kaydıdır. */
+const VOTE='oy:';
+const isVote=a=>typeof a?.action==='string'&&a.action.startsWith(VOTE);
+const realActs=()=>(S.acts||[]).filter(a=>!isVote(a));
+const OVERRIDE_FX={social:-2,suspicion:4};
+function buildDeck(){
+  const d=[...(S.cards||[])].sort((a,b)=>a.id<b.id?-1:1),r=rng('deste|'+S.roomId);
+  for(let i=d.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+  return d;
+}
+const roundOver=()=>(S.played||[]).length>=myCpp();
+const curRound=()=>Math.min((S.played||[]).length+1,myCpp());
+function roundCard(r=curRound()){
+  if(S.devCard&&r===curRound()&&S.cardMap?.[S.devCard])return S.cardMap[S.devCard];
+  const d=S.deck||[];return d.length?d[(r-1)%d.length]:null;
+}
+/* Kararı veren: belediye başkanı. Başkan oyundan ayrıldıysa masaya ilk oturan vekâlet eder. */
+function decider(){const pl=S.players||[];return pl.find(p=>p.role==='mayor')||pl[0]||null}
+const iDecide=()=>decider()?.id===S.playerId;
+const voters=()=>{const d=decider();return(S.players||[]).filter(p=>p.id!==d?.id)};
+function votesFor(round){
+  const live=new Set(voters().map(p=>p.id)),seen=new Set(),out=[];
+  (S.acts||[]).forEach(a=>{if(!isVote(a)||(a.round||0)!==round||seen.has(a.player_id)||!live.has(a.player_id))return;
+    seen.add(a.player_id);out.push({pid:a.player_id,opt:+a.action.slice(VOTE.length)})});
+  return out;
+}
+function tally(round,card){const t=(card?.options||[]).map(()=>0);votesFor(round).forEach(v=>{if(t[v.opt]!=null)t[v.opt]++});return t}
+const isOverride=(t,opt)=>opt!=null&&t.some(n=>n>0)&&(t[opt]||0)<Math.max(...t);
+async function syncRound(){S.played=await dbGet('played_cards',{room_id:S.roomId});await loadActs()}
+async function castVote(playerId,round,opt){
+  await dbPost('role_actions',{room_id:S.roomId,player_id:playerId,action:VOTE+opt,cost:1,round});
+}
+async function resolveRound(card,opt,deciderId,round,wear=randWear()){
+  await syncRound();
+  if(S.played.length!==round-1)throw new Error('Bu tur zaten karara bağlandı.');
+  // Etkiler veritabanında tek UPDATE ile uygulanır
   const d=upkeep(deltasFor(card,opt),wear);
+  if(isOverride(tally(round,card),opt))for(const[k,v]of Object.entries(OVERRIDE_FX))d[k]=(d[k]||0)+v;
   const{error}=await sb.rpc('apply_card_effects',{p_room:S.roomId,p_delta:d,p_corruption:!!S.corruption});
   if(error)throw new Error(error.message);
-  await dbPost('played_cards',{room_id:S.roomId,card_id:card.id,chosen_option:opt,player_id:playerId});
+  await dbPost('played_cards',{room_id:S.roomId,card_id:card.id,chosen_option:opt,player_id:deciderId});
+  S.devCard=null;
   await checkEnd();
 }
 async function checkEnd(){
@@ -1881,25 +1947,16 @@ async function checkEnd(){
   const gs=(await dbGet('game_state',{room_id:S.roomId}))[0];
   const played=await dbGet('played_cards',{room_id:S.roomId});
   const pl=await dbGet('players',{room_id:S.roomId});
-  const ids=new Set(pl.map(p=>p.id)),n=played.filter(p=>ids.has(p.player_id)).length;
-  if(n>=pl.length*roomRounds(room,pl.length)||pl.length<2||gs.treasury<0||(S.corruption&&gs.suspicion>=100))
+  if(played.length>=roomRounds(room,pl.length)||pl.length<2||gs.treasury<0||(S.corruption&&gs.suspicion>=100))
     await dbPatch('rooms',{id:S.roomId},{status:'ended'});
-}
-async function pickCardFor(playerId){
-  const played=await dbGet('played_cards',{room_id:S.roomId});
-  const cards=S.cards?.length?S.cards:(await sb.from('cards').select('*')).data||[];
-  const roomIds=new Set(played.map(p=>p.card_id)),mineIds=new Set(played.filter(p=>p.player_id===playerId).map(p=>p.card_id));
-  let pool=cards.filter(c=>!roomIds.has(c.id));
-  if(!pool.length)pool=cards.filter(c=>!mineIds.has(c.id));
-  if(!pool.length)pool=cards;
-  return pool[Math.floor(Math.random()*pool.length)];
 }
 
 /* ═════ KARAR DEFTERİ ═════ */
+const tallyText=t=>t.map((n,i)=>n?`${'ABC'[i]||i+1} ${n}`:'').filter(Boolean).join(', ');
 async function refreshFeed(){
   const{data:pc}=await sb.from('played_cards').select('*').eq('room_id',S.roomId).order('played_at',{ascending:true});
   if(!pc)return;S.played=pc;
-  const acts=await loadActs();
+  await loadActs();const acts=realActs();
   const seen=S._seen;S._seen=new Set([...pc,...acts].map(p=>p.id));
   if(seen){
     const fresh=[...pc.map(p=>({...p,t:p.played_at})),...acts.map(a=>({...a,t:a.created_at,isAct:true}))]
@@ -1917,30 +1974,29 @@ async function refreshFeed(){
       return`<div class="fi act-fi"><div class="no">Yetki<b>${a.cost}</b></div><div class="tx"><b>${nm}</b>${r?` (${esc(r.name)})`:''} yetkisini kullandı: <q>${esc(d.label)}</q>.${fxChips(d.fx,true)}</div></div>`;
     }
     const c=S.cardMap?.[p.card_id];if(!c)return'';
-    const me=p.player_id===S.playerId,nm=me?'Sen':esc(names[p.player_id]?.name||'Bir oyuncu');
-    const opt=(c.options||[])[p.chosen_option]||null;
-    const txt=c.type==='crisis'
-      ?`<b>${nm}</b>, ${esc(c.title)} krizinde <q>${esc(opt?.label||'karar vermedi')}</q> kararını verdi.`
-      :`<b>${nm}</b> bir olay açtı: ${esc(c.title)}.`+(opt?` Tepkisi: <q>${esc(opt.label)}</q>.`:'');
-    return`<div class="fi ${c.type}"><div class="no">Karar<b>${i+1}</b></div><div class="tx">${txt}${fxChips(deltasFor(c,p.chosen_option))}</div></div>`;
-  }).reverse().join(''):'<div class="feed-empty">Henüz karar alınmadı. İlk kartı sen çek.</div>';
+    const me=p.player_id===S.playerId,nm=me?'Sen':esc(names[p.player_id]?.name||'Başkan');
+    const opt=(c.options||[])[p.chosen_option]||null,t=tally(i+1,c),ov=isOverride(t,p.chosen_option),tt=tallyText(t);
+    const fx={...deltasFor(c,p.chosen_option)};if(ov)for(const[k,v]of Object.entries(OVERRIDE_FX))fx[k]=(fx[k]||0)+v;
+    return`<div class="fi ${c.type}"><div class="no">Tur<b>${i+1}</b></div><div class="tx"><b>${esc(c.title)}</b>. ${me?'Son sözü sen söyledin':nm+' son sözü söyledi'}: <q>${esc(opt?.label||'deftere işlendi')}</q>.
+      <span class="vote-line">${tt?`Meclis oyu: ${tt}.`:'Oy kullanılmadı.'}${ov?' <b class="ovr">Başkan çoğunluğa uymadı.</b>':''}</span>${fxChips(fx,true)}</div></div>`;
+  }).reverse().join(''):'<div class="feed-empty">Henüz karar alınmadı. Gündemi açıp ilk oylamayı başlatın.</div>';
   renderRound();
-}
-/* Tur sistemi: masada senden geride kalan varsa yeni kart çekemezsin */
-function roundInfo(){
-  const pl=S.players||[],pc=S.played||[],n=id=>pc.filter(p=>p.player_id===id).length;
-  const mine=n(S.playerId),behind=pl.filter(p=>p.id!==S.playerId&&n(p.id)<mine);
-  return{mine,behind,canDraw:!behind.length};
+  if(agendaOpen())renderAgenda();
+  // Yeni tur başladıysa gündem kendiliğinden açılır
+  const r=roundOver()?0:curRound();
+  if(r&&S._agendaRound!==r&&!S.ended){S._agendaRound=r;
+    setTimeout(()=>{if(!S.ended&&curRound()===r&&$('s-game').classList.contains('active')&&!document.querySelector('.card-overlay.open'))openAgenda()},S._agendaFirst?1200:1800);S._agendaFirst=true}
+  if(useBots())scheduleBots();
 }
 function renderRound(){
-  const k=myCpp(),ids=new Set((S.players||[]).map(p=>p.id));
-  const pc=S.played||[],total=(S.players?.length||1)*k,done=pc.filter(p=>ids.has(p.player_id)).length;
-  const{mine,behind,canDraw}=roundInfo(),out=mine>=k;
-  $('round-lbl').innerHTML=`Tur <b>${Math.min(mine+1,k)}/${k}</b>, meclis <b>${done}/${total}</b> karar`;
-  $('round-pips').innerHTML=Array.from({length:k},(_,i)=>`<i class="round-pip${i<mine?' done':''}"></i>`).join('');
-  $('btn-draw').disabled=out||S.ended||!canDraw;
-  const names=behind.map(p=>p.name).slice(0,2).join(', ')+(behind.length>2?` ve ${behind.length-2} kişi`:'');
-  $('draw-txt').textContent=out?'Kartların bitti, diğerleri oynuyor':!canDraw?`${names} bu turu bitirsin`:'Gündemden kart çek';
+  const k=myCpp(),done=Math.min((S.played||[]).length,k),over=roundOver(),r=curRound(),dec=decider();
+  const vs=voters(),got=votesFor(r).length,mine=votesFor(r).some(v=>v.pid===S.playerId);
+  $('round-lbl').innerHTML=`Tur <b>${r}/${k}</b>`+(dec?(dec.id===S.playerId?', son söz <b>sende</b>':`, son söz: <b>${esc(dec.name)}</b>`):'');
+  $('round-pips').innerHTML=Array.from({length:k},(_,i)=>`<i class="round-pip${i<done?' done':''}"></i>`).join('');
+  $('btn-draw').disabled=over||S.ended;
+  $('draw-txt').textContent=over||S.ended?'Dönem kapandı':iDecide()
+    ?(got>=vs.length?`Oylar tamam (${got}/${vs.length}), kararı ver`:`Meclis oyluyor (${got}/${vs.length}), gündemi aç`)
+    :mine?`Oyun verildi (${got}/${vs.length}), başkan bekleniyor`:'Gündemi aç ve gizli oyunu ver';
   renderActs();
 }
 
@@ -1953,10 +2009,9 @@ async function loadActs(){
   const{data,error}=await sb.from('role_actions').select('*').eq('room_id',S.roomId).order('created_at',{ascending:true});
   if(!error&&data)S.acts=data;return S.acts;
 }
-function playerRound(pid){const n=(S.played||[]).filter(p=>p.player_id===pid).length;return Math.min(n+1,myCpp())}
 function epState(pid,roleKey){
-  const r=ROLES.find(x=>x.key===roleKey),cap=r?.ep||4,round=playerRound(pid),spent={};
-  (S.acts||[]).filter(a=>a.player_id===pid).forEach(a=>{const k=a.round||1;spent[k]=(spent[k]||0)+(a.cost||0)});
+  const r=ROLES.find(x=>x.key===roleKey),cap=r?.ep||4,round=curRound(),spent={};
+  realActs().filter(a=>a.player_id===pid).forEach(a=>{const k=a.round||1;spent[k]=(spent[k]||0)+(a.cost||0)});
   let e=EP_START;for(let i=1;i<=round;i++){if(i>1)e=Math.min(cap,e+EP_GAIN);e-=spent[i]||0}
   return{left:Math.max(0,e),cap,round,usedNow:spent[round]||0};
 }
@@ -1986,7 +2041,7 @@ window.useAction=async function(key){
   const a=findAction(key);if(!a)return;
   S.actBusy=true;renderActs();
   try{
-    await loadActs();S.played=await dbGet('played_cards',{room_id:S.roomId});
+    await syncRound();
     const st=epState(S.playerId,S.myRole.key);
     if(!offersFor(S.playerId,S.myRole.key,st.round).some(x=>x.key===a.key)){toast('Bu yetki artık teklif edilmiyor, yeni tura geçildi.','error');return}
     if(st.left<a.ep){toast('Bu yetki için eylem puanın yetmiyor.','error');return}
@@ -2003,92 +2058,96 @@ async function performAction(a,playerId,round=1){
   await checkEnd();
 }
 
-/* ═════ KART SAYFASI ═════ */
+/* ═════ GÜNDEM SAYFASI ═════ */
 $('btn-draw').onclick=async()=>{
-  try{
-    S.played=await dbGet('played_cards',{room_id:S.roomId});
-    const ri=roundInfo();
-    if(ri.mine>=myCpp()){toast('Kartların bitti. Diğer oyuncular bekleniyor.');renderRound();return}
-    if(!ri.canDraw){toast(`Yeni tura geçmek için ${ri.behind.map(p=>p.name).join(', ')} bekleniyor.`);renderRound();return}
-    const card=await pickCardFor(S.playerId);
-    if(!card){toast('Destede kart kalmadı.','error');return}
-    showCardModal(card);
-  }catch(e){toast('Kart çekilemedi: '+e.message,'error')}
+  try{await syncRound();if(roundOver()){renderRound();return}openAgenda()}
+  catch(e){toast('Gündem açılamadı: '+e.message,'error')}
 };
-function optList(opts){
-  return`<div class="opts">${opts.map((o,i)=>`<button type="button" class="c-opt" onclick="pickOpt(${i},this)">
-    <span class="lt">${'ABC'[i]||i+1}</span>
-    <span><span class="ol">${esc(o.label)}</span>${o.desc?`<span class="od" style="display:block">${esc(o.desc)}</span>`:''}${fxChips(o.effects)}</span>
-    <span class="oc ${o.cost<0?'neg':o.cost>0?'pos':''}">${o.cost?signedMoney(o.cost):'₺0'}</span></button>`).join('')}</div>`;
-}
 const hasOpts=c=>!!c?.options?.length;
-function showCardModal(card){
-  const modal=$('card-modal'),cont=$('card-content');
-  modal.className='card-modal '+card.type;S.selectedOpt=null;window._card=card;
-  $('stamp').classList.remove('hit');modal.scrollTop=0;
-  const no=(S.played?.length||0)+1;
+const agendaOpen=()=>$('card-overlay').classList.contains('open')&&!!window._card&&!$('stamp').classList.contains('hit');
+function openAgenda(){
+  const card=roundCard();if(!card||roundOver())return;
+  window._card=card;window._round=curRound();S.selectedOpt=null;
+  $('stamp').classList.remove('hit');$('card-modal').scrollTop=0;
+  renderAgenda();$('card-overlay').classList.add('open');sfx('draw');
+}
+function renderAgenda(){
+  const card=window._card,r=window._round;if(!card)return;
+  if(r!==curRound()||roundOver()){closeCard();window._card=null;return}
+  const modal=$('card-modal'),cont=$('card-content'),top=modal.scrollTop;
+  modal.className='card-modal '+card.type;
+  const dec=decider(),mayor=iDecide(),vs=voters(),vl=votesFor(r),t=tally(r,card);
+  const my=vl.find(v=>v.pid===S.playerId),voted=!!my,showT=mayor||voted,enough=vl.length>=vs.length;
+  const opts=card.options||[],sel=mayor?S.selectedOpt:voted?my.opt:S.selectedOpt;
+  const list=`<div class="opts">${opts.map((o,i)=>`<button type="button" class="c-opt${sel===i?' selected':''}" ${voted&&!mayor?'disabled':''} onclick="pickOpt(${i})">
+    <span class="lt">${'ABC'[i]||i+1}</span>
+    <span><span class="ol">${esc(o.label)}</span>${o.desc?`<span class="od" style="display:block">${esc(o.desc)}</span>`:''}${fxChips(o.effects)}
+      ${showT?`<span class="votes${t[i]?'':' none'}">${t[i]} oy</span>`:''}</span>
+    <span class="oc ${o.cost<0?'neg':o.cost>0?'pos':''}">${o.cost?signedMoney(o.cost):'₺0'}</span></button>`).join('')}</div>`;
+  const who=mayor?'Son söz sende':`Son söz: ${esc(dec?.name||'başkan')}`;
+  const status=mayor
+    ?`<div class="vote-st"><b>${vl.length}/${vs.length} gizli oy geldi.</b> ${enough?'Dağılım yukarıda. İstediğin seçeneği mühürle; çoğunluğa uymazsan Toplumsal −2'+(S.corruption?', Şüphe +4':'')+'.':'Herkes oyunu verince kararı mühürleyebilirsin.'}</div>`
+    :voted?`<div class="vote-st"><b>Oyun sandıkta.</b> ${vl.length}/${vs.length} oy geldi. Kimin ne oy verdiğini kimse göremez; kararı ${esc(dec?.name||'başkan')} verecek.</div>`
+    :`<div class="vote-st"><b>Gizli oylama.</b> Oyun yalnızca sayı olarak görünür. Kararı ${esc(dec?.name||'başkan')} verecek.</div>`;
+  let btn;
+  if(mayor){const ovr=sel!=null&&isOverride(t,sel);
+    btn=`<button class="btn btn-ink" id="confirm-btn" type="button" onclick="confirmCard()" ${!enough||(opts.length&&sel==null)?'disabled':''}>${!enough?`Oylar bekleniyor (${vl.length}/${vs.length})`:sel==null&&opts.length?'Mühürleyeceğin seçeneği işaretle':`${opts.length?('ABC'[sel]+' ile kararı mühürle'):'Deftere işle'}${ovr?' (çoğunluğa karşı)':''}`}</button>`;
+  }else btn=`<button class="btn btn-ink" id="confirm-btn" type="button" onclick="confirmCard()" ${voted||sel==null?'disabled':''}>${voted?'Oyun verildi':sel==null?'Bir seçenek işaretle':`${'ABC'[sel]} için gizli oy ver`}</button>`;
+  const head=(kind)=>`<div class="card-head"><div class="grab"></div><div class="card-kind"><span>${kind}</span><span>Tur ${r}/${myCpp()}, ${who}</span></div>
+      <h3 class="card-title" id="card-title">${esc(card.title)}</h3><p class="card-desc">${esc(card.description)}</p></div>`;
   if(card.type==='crisis'){
-    const opts=card.options||[];
-    cont.innerHTML=`<div class="card-head"><div class="grab"></div><div class="card-kind"><span>Kriz, karar bekliyor</span><span>Gündem maddesi ${no}</span></div>
-      <h3 class="card-title" id="card-title">${esc(card.title)}</h3><p class="card-desc">${esc(card.description)}</p></div>
-      <div class="card-body">${optList(opts)}
-      <button class="btn btn-ink" id="confirm-btn" type="button" onclick="confirmCard()" disabled>Bir seçenek işaretle</button></div>`;
+    cont.innerHTML=head('Kriz, meclis oyluyor')+`<div class="card-body">${list}${status}${btn}</div>`;
   }else{
     const txt=card.effects||{},num=card.stat_effects||{},be=card.budget_effect||0;
     const keys=[...new Set([...Object.keys(txt),...Object.keys(num)])].filter(k=>!(k==='suspicion'&&!S.corruption));
-    cont.innerHTML=`<div class="card-head"><div class="grab"></div><div class="card-kind"><span>${card.options?.length?'Olay, tepkini bekliyor':'Olay, kendiliğinden işler'}</span><span>Gündem maddesi ${no}</span></div>
-      <h3 class="card-title" id="card-title">${esc(card.title)}</h3><p class="card-desc">${esc(card.description)}</p></div>
-      <div class="card-body"><div class="ev-rows">${keys.map(k=>{const v=num[k],good=k==='suspicion'?v<0:v>0;
+    cont.innerHTML=head('Olay, meclis tepkisini oyluyor')+`<div class="card-body"><div class="ev-rows">${keys.map(k=>{const v=num[k],good=k==='suspicion'?v<0:v>0;
         return`<div class="ev-row"><div class="k">${esc(METRIC[k]||k)}</div><div class="t">${esc(txt[k]||'')}</div><div class="d ${v?(good?'up':'down'):''}">${v?(k==='businessman_cash'?signedMoney(v):signed(v)):''}</div></div>`}).join('')}</div>
       ${be?`<div class="budget-fx ${be<0?'neg':''}"><span>Belediye kasasına etkisi</span><b>${signedMoney(be)}</b></div>`:''}
-      ${card.options?.length?`<div class="react-h">Olay oldu. Senin tepkin ne?</div>${optList(card.options)}
-      <button class="btn btn-ink" id="confirm-btn" type="button" style="background:var(--olay)" onclick="confirmCard()" disabled>Bir tepki işaretle</button>`
-      :`<button class="btn btn-ink" type="button" style="background:var(--olay)" onclick="confirmCard()">Olayı deftere işle</button>`}</div>`;
+      ${opts.length?`<div class="react-h">Olay oldu. Meclisin tepkisi ne olsun?</div>`:''}${list}${status}${btn}</div>`;
   }
-  window._wear=randWear();
-  const wl=window._wear.map(k=>COMFORT.find(c=>c.key===k).label).join(' ve ');
-  cont.insertAdjacentHTML('beforeend',`<p class="upkeep">Dönem akışı: kasaya <b>${signedMoney(taxFor())}</b> vergi girer, ${wl} <b>1 puan</b> yıpranır${S.corruption?', şüphe 1 puan söner':''}.</p>`);
-  $('card-overlay').classList.add('open');sfx('draw');
+  cont.insertAdjacentHTML('beforeend',`<p class="upkeep">Tur akışı: kasaya <b>${signedMoney(taxFor())}</b> vergi girer, rastgele ${WEAR_N} alan <b>1 puan</b> yıpranır${S.corruption?', şüphe 1 puan söner':''}.</p>`);
+  modal.scrollTop=top;
 }
-window.pickOpt=function(i,el){
-  sfx('click');document.querySelectorAll('.c-opt').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');S.selectedOpt=i;
-  const b=$('confirm-btn');b.disabled=false;b.textContent=window._card?.type==='event'?`${'ABC'[i]} tepkisini deftere işle`:`${'ABC'[i]} seçeneğiyle karar ver`;
+window.pickOpt=function(i){
+  if(!window._card)return;
+  if(!iDecide()&&votesFor(window._round).some(v=>v.pid===S.playerId))return;
+  sfx('click');S.selectedOpt=i;renderAgenda();
 };
 window.confirmCard=async function(){
-  const card=window._card;if(!card)return;
-  if(hasOpts(card)&&S.selectedOpt===null)return;
-  const opt=hasOpts(card)?S.selectedOpt:null;window._card=null;
-  const st=$('stamp'),col=card.type==='crisis'?'#C9560F':C.kamu;
-  $('stamp-main').textContent=card.type==='crisis'?'KARAR VERİLDİ':'DEFTERE İŞLENDİ';
-  $('stamp-sub').textContent=`Gündem maddesi ${(S.played?.length||0)+1}`;
+  const card=window._card,r=window._round;if(!card)return;
+  const mayor=iDecide(),opt=hasOpts(card)?S.selectedOpt:null;
+  if(hasOpts(card)&&opt===null)return;
+  if(mayor&&votesFor(r).length<voters().length)return;
+  const st=$('stamp'),col=mayor?(card.type==='crisis'?'#C9560F':C.kamu):C.sanayi;
+  $('stamp-main').textContent=mayor?'KARAR VERİLDİ':'OY SANDIKTA';
+  $('stamp-sub').textContent=mayor?`Tur ${r}, son söz başkanın`:`Tur ${r}, gizli oy`;
   st.style.borderColor=col;st.style.color=col;
   st.style.top=($('card-modal').scrollTop+$('card-modal').clientHeight*.42)+'px';
   st.classList.add('hit');setTimeout(()=>sfx('stamp'),180);
   try{
-    const apply=applyCard(card,opt,S.playerId,window._wear);
-    await wait(reduceMotion()?150:800);closeCard();await apply;
+    const job=mayor?resolveRound(card,opt,S.playerId,r):castVote(S.playerId,r,opt??0);
+    await wait(reduceMotion()?150:800);closeCard();window._card=null;await job;
     await refreshGS();await refreshFeed();
-    if(useBots())scheduleBots();
-  }catch(e){closeCard();toast('Karar kaydedilemedi: '+e.message,'error')}
+  }catch(e){closeCard();window._card=null;toast((mayor?'Karar':'Oy')+' kaydedilemedi: '+e.message,'error');try{await refreshFeed()}catch(x){}}
 };
 function closeCard(){$('card-overlay').classList.remove('open')}
 window.closeCardIfOutside=function(e){if(e.target.id==='card-overlay'&&!$('stamp').classList.contains('hit'))closeCard()};
 
 /* ═════ GÖREV PENCERESİ ═════ */
 function metricValue(key,gs){return key==='overall'?overall(gs):gs[key]}
-/* Görev hedefleri ilçenin başlangıç değerine ve dönemde oynanacak toplam kart sayısına (T = oyuncu × tur) göre ayarlanır.
-   Eşik = başlangıç + a + b·T. Katsayılar tools/balance-sim.js ile her görev ~%40–50 tutacak şekilde uyduruldu.
-   ratio: kasanın başlangıca oranı, abs: sabit eşik (şüphe). Kural yoksa DB'deki target_value kullanılır. */
-const MISSION_RULE={M01:{a:-8,b:.31},M02:{a:-5.4,b:-.09},M03:{a:-5.3,b:.15},M04:{a:-4,b:-.4},M05:{a:13.5,b:.36},
-  M06:{ratio:[.9,.007]},M07:{abs:[-1,.22],corr:true},M08:{a:-5.2,b:.13},M09:{a:4.6,b:.17}};
+/* Görev hedefleri ilçenin başlangıç değerine, tur sayısına (R) ve oyuncu sayısına (n) göre ayarlanır.
+   Eşik = a + b·R + c·R·n. d: başlangıca eklenen puan, ratio: kasanın başlangıca oranı, abs: mutlak değer (şüphe).
+   Katsayılar tools/balance-sim.js ... fit ile her görev ~%40–50 tutacak şekilde uyduruldu. Kural yoksa DB'deki target_value kullanılır. */
+const MISSION_RULE={M01:{d:[-2.1,-.564,.26]},M02:{d:[-1.16,-.797,.202]},M03:{d:[-.59,-.326,.106]},M04:{d:[-.08,-.924,.116]},M05:{d:[1.41,1.475,.084]},
+  M06:{ratio:[1.061,-.0409,.0025]},M07:{abs:[1.66,-.123,.444],corr:true},M08:{d:[-2.15,-.537,.225]},M09:{d:[.97,.467,.082]}};
 const missionOk=m=>!MISSION_RULE[m?.code]?.corr||S.corruption!==false;
-const totalCards=()=>{const n=Math.max(2,S.players?.length||S.maxPlayers||2);return n*(S.rounds||cpp(n))};
 function missionTarget(m,cityKey=S.selectedCity){
-  const st=(CITIES[cityKey]||CITIES.karadut).start,r=MISSION_RULE[m.code],T=totalCards();
+  const st=(CITIES[cityKey]||CITIES.karadut).start,r=MISSION_RULE[m.code];
   if(!r)return m.target_value;
-  if(r.abs)return Math.max(5,Math.round(r.abs[0]+r.abs[1]*T));
-  if(r.ratio)return Math.round(st.treasury*(r.ratio[0]+r.ratio[1]*T)/10000)*10000;
-  return Math.max(0,Math.min(100,Math.round(metricValue(m.target_metric,st)+r.a+r.b*T)));
+  const n=Math.max(2,S.players?.length||S.maxPlayers||2),R=S.rounds||cpp(n),f=([a,b,c])=>a+b*R+c*R*n;
+  if(r.abs)return Math.max(5,Math.round(f(r.abs)));
+  if(r.ratio)return Math.round(st.treasury*f(r.ratio)/10000)*10000;
+  return Math.max(0,Math.min(100,Math.round(metricValue(m.target_metric,st)+f(r.d))));
 }
 function missionText(m,cityKey=S.selectedCity){
   if(!m)return'';if(!MISSION_RULE[m.code])return m.win_condition;
@@ -2114,7 +2173,7 @@ async function showEnd(){
   const gs=(await dbGet('game_state',{room_id:S.roomId}))[0];S.gameState=gs;
   const{data:pl}=await sb.from('players').select('*').eq('room_id',S.roomId).order('joined_at');
   const missions=await dbGet('secret_missions'),played=await dbGet('played_cards',{room_id:S.roomId});
-  const city=CITIES[S.selectedCity]||CITIES.karadut,total=(pl?.length||1)*(S.rounds||cpp(pl?.length||2)),ov=overall(gs),ov0=overall(city.start);
+  const city=CITIES[S.selectedCity]||CITIES.karadut,total=S.rounds||cpp(pl?.length||2),ov=overall(gs),ov0=overall(city.start);
   let reason='Dönem sona erdi';
   if(gs.treasury<0)reason='Belediye iflas etti';
   else if(S.corruption&&gs.suspicion>=100)reason='Savcılık soruşturma başlattı';
@@ -2123,14 +2182,17 @@ async function showEnd(){
   const me=res.find(r=>r.p.id===S.playerId),winners=res.filter(r=>r.won);
   $('end-reason').textContent=reason;
   $('end-title').textContent=me?.won?'Görevini başardın':'Görevin tutmadı';
-  $('end-sub').textContent=`${city.name} ${played.length} kararla yönetildi. `+(winners.length?`Gizli görevini tamamlayan: ${winners.map(w=>w.p.id===S.playerId?'sen':w.p.name).join(', ')}.`:'Kimse gizli görevini tamamlayamadı.');
+  S.players=pl||S.players;S.played=[...played].sort((a,b)=>a.played_at<b.played_at?-1:1);try{await loadActs()}catch(e){}
+  const ovN=S.played.filter((p,i)=>isOverride(tally(i+1,S.cardMap?.[p.card_id]),p.chosen_option)).length;
+  const mayorP=(pl||[]).find(p=>p.role==='mayor');
+  $('end-sub').textContent=`${city.name} ${played.length} turda yönetildi. `+(mayorP&&played.length?`Başkan ${mayorP.id===S.playerId?'olarak sen':mayorP.name}, ${played.length} kararın ${played.length-ovN} tanesinde meclisin çoğunluğuna uydu. `:'')+(winners.length?`Gizli görevini tamamlayan: ${winners.map(w=>w.p.id===S.playerId?'sen':w.p.name).join(', ')}.`:'Kimse gizli görevini tamamlayamadı.');
   $('end-score').textContent=ov;$('end-score').style.color=ov>=60?C.park:ov>=45?C.ink:C.ticari;
   const row=(l,a,b,isMoney,cls='',lowGood=false)=>{const d=b-a,g=lowGood?-d:d,dc=g>0?'up':g<0?'down':'n';return`<tr class="${cls}"><td>${l}</td><td class="n">${isMoney?money(a):a}</td><td class="n">${isMoney?money(b):b}</td><td class="${dc}">${d?(isMoney?signedMoney(d):signed(d)):'±0'}</td></tr>`};
   $('end-metrics').innerHTML=`<thead><tr><th>Dönem raporu</th><th class="n">Başta</th><th class="n">Sonda</th><th class="n">Fark</th></tr></thead><tbody>`+
     row('Halk konforu',ov0,ov,false,'total')+COMFORT.map(c=>row(c.label,city.start[c.key],gs[c.key])).join('')+
     row('Belediye kasası',city.start.treasury,gs.treasury,true)+(S.corruption?row('Şüphe',0,gs.suspicion||0,false,'',true):'')+'</tbody>';
   try{await loadActs()}catch(e){}
-  const ST=computeStats(played,S.acts||[],pl||[],res);
+  const ST=computeStats(played,realActs(),pl||[],res);
   $('end-players').innerHTML=`<div class="sheet-h"><h3>Gizli görevler açıldı</h3></div>`+res.map(({p,m,won})=>{
     const r=ROLES.find(x=>x.key===p.role);
     return`<div class="ep ${won?'win':'lose'}"><div class="nm">${esc(p.name)}${p.id===S.playerId?' (sen)':''}<small>${esc(r?.name||'')}</small></div>

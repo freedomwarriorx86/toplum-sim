@@ -3,6 +3,11 @@
 Kurgusal bir Türk ilçesinde geçen, 2–6 kişilik, gerçek zamanlı sosyoekonomik strateji oyunu.
 Vanilla JS, tek dosya (`index.html`) + Supabase (veritabanı ve gerçek zamanlı senkron).
 
+## Kurallar (kısaca)
+
+Her tur masaya tek bir kriz/olay kartı gelir. Belediye başkanı dışındaki herkes gizli oy verir; başkan yalnızca oy sayılarını görür ve kararı mühürler. Çoğunluğa uymazsa Toplumsal −2, Şüphe +4. Her rolün ayrıca tur başına teklif edilen kendi yetkileri vardır (eylem puanı).
+Oylar ayrı tablo gerektirmesin diye `role_actions` içinde `action = 'oy:<seçenek>'` satırı olarak tutulur.
+
 ## Çalıştırma
 
 - **Yerelde:** `python3 -m http.server 8080` → http://localhost:8080
