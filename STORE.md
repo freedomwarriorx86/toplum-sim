@@ -13,7 +13,8 @@ Metinler ve form cevapları: [`store/LISTING.md`](store/LISTING.md). Görseller:
 | iOS Xcode projesi | `ios/App/App.xcodeproj` |
 | Ekran görüntüleri | `store/android/` (1080×2160), `store/ios/` (1320×2868, 6,9 inç) |
 | Play öne çıkan görsel, 512 px ikon | `store/feature-graphic.png`, `store/icon-512.png` |
-| Gizlilik politikası | https://freedomwarriorx86.github.io/toplum-sim/privacy.html |
+| Gizlilik politikası, kullanım koşulları, lisanslar | https://freedomwarriorx86.github.io/toplum-sim/privacy.html, `terms.html`, `licenses.html` |
+| Hukuki durum ve yapılacaklar | [`LEGAL.md`](LEGAL.md) |
 | Sürüm kapısı | `version.json` (aşağıda) |
 
 ## Google Play

@@ -12,6 +12,10 @@ Buradaki metinler Play Console ve App Store Connect'e kopyalanmak için hazırla
 | Kategori | Oyun > Strateji (Play), Games > Strategy + Board (App Store) |
 | Fiyat | Ücretsiz, reklam yok, uygulama içi satın alma yok |
 | Gizlilik politikası | https://freedomwarriorx86.github.io/toplum-sim/privacy.html |
+| Kullanım koşulları (App Store'da "License Agreement" alanına özel EULA olarak ya da açıklamaya bağlantı olarak) | https://freedomwarriorx86.github.io/toplum-sim/terms.html |
+| Veri silme talebi adresi (Play "Veri silme" alanı) | https://freedomwarriorx86.github.io/toplum-sim/privacy.html#silme |
+| Lisanslar | https://freedomwarriorx86.github.io/toplum-sim/licenses.html |
+| Telif satırı (App Store "Copyright") | © 2026 freedomwarriorx86 (gerçek ad ya da unvanla değiştir) |
 | Web sitesi | https://freedomwarriorx86.github.io/toplum-sim/ |
 | Destek e-postası | **SENİN DOLDURMAN GEREK** (iki mağaza da herkese açık bir e-posta ister) |
 
@@ -48,6 +52,8 @@ NASIL OYNANIR
 • Reklam yok, hesap açmak yok
 
 Arkadaşlarınla oynamak için internet bağlantısı gerekir. Demo modu çevrimdışı çalışır.
+
+Oyundaki ilçeler, kişiler ve olaylar tümüyle kurgusaldır.
 
 **Anahtar kelimeler (App Store, en çok 100 karakter)**
 
@@ -91,6 +97,8 @@ FEATURES
 
 The game is in Turkish. Playing with friends needs an internet connection; demo mode works offline.
 
+All towns, characters and events in the game are fictional.
+
 **Keywords (App Store, max 100 characters)**
 
 strategy,mayor,town,voting,party game,friends,roles,politics,simulation,multiplayer
@@ -109,7 +117,7 @@ strategy,mayor,town,voting,party game,friends,roles,politics,simulation,multipla
 
 - Reklam içeriyor mu? **Hayır.**
 - Hedef kitle: **13 yaş ve üzeri** (13 altını seçme; "Aileler" politikası devreye girer).
-- İçerik derecelendirme anketi: şiddet yok, cinsellik yok, kumar yok, uyuşturucu yok. Oyuncular birbirinin **takma adını görebiliyor** (kullanıcılar arası etkileşim: evet, yalnızca ad; serbest sohbet yok). Tema olarak siyasi yolsuzluk işleniyor; kurgusal ve mizahi.
+- İçerik derecelendirme anketi: şiddet yok, cinsellik yok, kumar yok, uyuşturucu yok. Oyuncular birbirinin **takma adını görebiliyor** (kullanıcılar arası etkileşim: evet, yalnızca ad; serbest sohbet yok). Uygunsuz adlar süzülür ve bildirim üzerine silinir. Tema olarak siyasi yolsuzluk işleniyor; kurgusal ve mizahi.
 - Haber uygulaması mı, COVID-19 uygulaması mı, devlet uygulaması mı? **Hayır.**
 - Uygulama erişimi: giriş gerekmiyor, tüm işlevler herkese açık. İnceleme ekibine not: "Tek başına denemek için giriş ekranındaki 'Tek başına dene: botlarla demo oyun' bağlantısını kullanın."
 

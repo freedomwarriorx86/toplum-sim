@@ -42,7 +42,11 @@ def strip_dev(text: str) -> str:
 clean = strip_dev(src)
 
 demo = clean.replace("const FORCE_DEMO=false;", "const FORCE_DEMO=true;")
-demo = re.sub(r'<script src="https://cdn\.jsdelivr\.net/npm/@supabase[^"]*"></script>\n?', "", demo)
+# Site ve uygulama kütüphaneyi ve yazı tiplerini vendor/ klasöründen yükler (üçüncü taraf isteği yok).
+# Tek dosyalık artifact demosunda vendor/ bulunmadığı için yazı tipleri Google Fonts'tan gelir, Supabase hiç yüklenmez.
+demo, nd1 = re.subn(r'<script src="vendor/supabase\.min\.js"></script>\n?', "", demo)
+demo, nd2 = re.subn(r'<link href="vendor/fonts\.css" rel="stylesheet">', '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">', demo)
+assert nd1 == 1 and nd2 == 1, "Demo derlemesi: vendor bağlantıları bulunamadı"
 demo = re.sub(r"const SURL='[^']*';", "const SURL='';", demo)
 demo = re.sub(r"const SKEY='[^']*';", "const SKEY='';", demo)
 # Artifact iskeleti doctype/html/head/body'yi kendisi ekler
@@ -64,10 +68,8 @@ if "--app" in sys.argv:
     vend = root / "vendor"
     assert (vend / "supabase.min.js").exists(), "Önce: python3 tools/fetch_vendor.py"
     app = clean
-    app, n1 = re.subn(r'<script src="https://cdn\.jsdelivr\.net/npm/@supabase[^"]*"></script>', '<script src="vendor/supabase.min.js"></script>', app)
-    app, n2 = re.subn(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', '<link href="vendor/fonts.css" rel="stylesheet">', app)
-    app = re.sub(r'<link rel="preconnect"[^>]*>\n?', "", app)
-    assert n1 == 1 and n2 == 1, "Uygulama derlemesi: CDN bağlantıları bulunamadı"
+    assert 'src="vendor/supabase.min.js"' in app and 'href="vendor/fonts.css"' in app, "Uygulama derlemesi: vendor bağlantıları bulunamadı"
+    assert "fonts.googleapis.com" not in app and "cdn.jsdelivr.net" not in app, "Uygulama derlemesinde üçüncü taraf bağlantısı kalmış"
     out = root / "dist/app"
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
     (out / "index.html").write_text(app, encoding="utf-8")

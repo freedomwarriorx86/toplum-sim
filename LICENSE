@@ -1,0 +1,59 @@
+Toplum Simülasyonu
+Copyright (c) 2026 freedomwarriorx86. All rights reserved. / Tüm hakları saklıdır.
+
+ENGLISH
+
+This repository is published so that the game can be hosted and its source
+inspected. It is NOT open-source software.
+
+Subject to the exceptions below, no permission is granted to copy, modify,
+merge, publish, distribute, sublicense, sell, or create derivative works from
+this software or any part of it, including its source code, card texts,
+artwork, icons and visual design, without the prior written permission of the
+copyright holder.
+
+You may:
+  - view the source code on the hosting platform, and fork it there to the
+    extent the platform's terms of service require;
+  - play the game, for personal and non-commercial purposes, at its official
+    address and through its official app store listings.
+
+The name "Toplum Simülasyonu" and the game's icon may not be used to name,
+promote or identify another product or service.
+
+Third-party components included in this repository (fonts and libraries under
+vendor/, and the dependencies listed in package.json) are not covered by this
+licence. They remain under their own licences; see THIRD-PARTY-NOTICES.md.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+TÜRKÇE
+
+Bu depo, oyunun barındırılabilmesi ve kaynak kodunun incelenebilmesi için
+yayımlanmıştır. Açık kaynak yazılım DEĞİLDİR.
+
+Aşağıdaki istisnalar dışında; telif hakkı sahibinin önceden verilmiş yazılı
+izni olmadan bu yazılımın ya da herhangi bir parçasının (kaynak kodu, kart
+metinleri, görseller, ikonlar ve görsel tasarım dahil) kopyalanmasına,
+değiştirilmesine, yayımlanmasına, dağıtılmasına, alt lisanslanmasına,
+satılmasına ya da türev çalışma üretilmesine izin verilmez.
+
+İzin verilenler:
+  - kaynak kodunu barındırma platformunda görüntülemek ve platformun hizmet
+    koşullarının gerektirdiği ölçüde orada çatallamak (fork);
+  - oyunu resmi adresinde ve resmi uygulama mağazası sayfalarında, kişisel ve
+    ticari olmayan amaçla oynamak.
+
+"Toplum Simülasyonu" adı ve oyunun ikonu, başka bir ürün ya da hizmeti
+adlandırmak, tanıtmak ya da tanımlamak için kullanılamaz.
+
+Bu depoda yer alan üçüncü taraf bileşenler (vendor/ altındaki yazı tipleri ve
+kütüphaneler ile package.json'da listelenen bağımlılıklar) bu lisansın
+kapsamında değildir; kendi lisanslarına tabidir. Bkz. THIRD-PARTY-NOTICES.md.
+
+Yazılım "olduğu gibi", hiçbir garanti verilmeksizin sunulur.

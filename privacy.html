@@ -4,92 +4,138 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toplum Simülasyonu: Gizlilik Politikası</title>
-<style>
-  :root{--bg:#E8ECE6;--sheet:#F7F9F5;--ink:#16241F;--ink2:#3D4C45;--rule:#C3CDC5;--link:#2457A6}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
-  section{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:20px 22px;margin-top:20px}
-  h1{font-size:30px;line-height:1.15;margin:0 0 4px}
-  h2{font-size:19px;margin:22px 0 6px}
-  h2:first-child{margin-top:0}
-  p,li{color:var(--ink2)}
-  a{color:var(--link)}
-  .meta{color:var(--ink2);font-size:14px}
-  hr{border:0;border-top:1px solid var(--rule);margin:36px 0 0}
-</style>
+<link rel="stylesheet" href="legal.css">
 </head>
 <body>
 <main>
-  <h1>Gizlilik Politikası</h1>
-  <p class="meta">Toplum Simülasyonu (Android, iOS ve web) · Son güncelleme: 11 Aralık 2026 · <a href="#en">English below</a></p>
+<nav><a href="./">Oyuna dön</a><a href="privacy.html">Gizlilik</a><a href="terms.html">Kullanım koşulları</a><a href="licenses.html">Lisanslar</a></nav>
+  <h1>Gizlilik Politikası ve Aydınlatma Metni</h1>
+  <p class="meta">Toplum Simülasyonu (Android, iOS ve web) · Yürürlük: 11 Aralık 2026 · <a href="#en">English below</a></p>
 
   <section>
-    <h2>Kısaca</h2>
-    <p>Toplum Simülasyonu hesap açmadan oynanan çok oyunculu bir oyundur. Reklam göstermez, reklam ya da analiz izleyicisi kullanmaz, verilerini satmaz.</p>
+    <h2>1. Kısaca</h2>
+    <p>Toplum Simülasyonu hesap açmadan oynanan çok oyunculu bir oyundur. Reklam göstermez, reklam ya da analiz izleyicisi kullanmaz, çerez kullanmaz ve verilerini satmaz. Senden yalnızca oyunun çalışması için gereken en az bilgiyi alır: yazdığın takma ad ve oyun içi hamlelerin.</p>
 
-    <h2>Topladığımız veriler</h2>
+    <h2>2. Veri sorumlusu</h2>
+    <p>Bu oyunun geliştiricisi (GitHub: <a href="https://github.com/freedomwarriorx86">freedomwarriorx86</a>), 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve AB Genel Veri Koruma Tüzüğü (GDPR) anlamında veri sorumlusudur. İletişim: <a href="https://github.com/freedomwarriorx86/toplum-sim/issues">github.com/freedomwarriorx86/toplum-sim/issues</a></p>
+
+    <h2>3. Hangi verileri, neden işliyoruz</h2>
+    <div class="scroll"><table>
+      <tr><th>Veri</th><th>Amaç</th><th>Hukuki sebep</th></tr>
+      <tr><td><b>Oyuncu adı</b> (yazdığın takma ad; gerçek adın olması gerekmez)</td><td>Seni masadaki diğer oyunculara göstermek</td><td>Hizmetin sunulması (KVKK m.5/2-c, GDPR m.6/1-b)</td></tr>
+      <tr><td><b>Oyun verileri</b> (oda kodu, rol, gizli görev, oylar, kullanılan yetkiler, oyunun durumu)</td><td>Oyunu oynatmak ve oyuncular arasında eşitlemek</td><td>Hizmetin sunulması</td></tr>
+      <tr><td><b>Liderlik tablosu kaydı</b> (oyuncu adı, rol, ilçe, o oyunun sonucu ve rozetler)</td><td>Herkese açık liderlik tablosunu göstermek</td><td>Meşru menfaat (KVKK m.5/2-f, GDPR m.6/1-f); dilediğinde sildirebilirsin</td></tr>
+      <tr><td><b>Teknik kayıtlar</b> (IP adresi, istek zamanı)</td><td>Hizmetin güvenli çalışması; barındırma sağlayıcıları tarafından otomatik tutulur</td><td>Meşru menfaat</td></tr>
+    </table></div>
+    <p>E-posta, telefon numarası, konum, rehber, fotoğraf, cihaz kimliği ya da reklam kimliği <b>toplamayız</b>. Uygulama hiçbir cihaz izni istemez. Özel nitelikli kişisel veri işlemeyiz; lütfen oyuncu adı alanına böyle bir bilgi yazma.</p>
+
+    <h2>4. Çerezler ve cihazında tutulan veriler</h2>
+    <p>Oyun <b>çerez kullanmaz</b> ve üçüncü taraf izleyici yüklemez; yazı tipleri ve kütüphaneler dahil her şey kendi sitemizden sunulur. Bu yüzden çerez onayı istemiyoruz. Oyunun çalışması için kesinlikle gerekli olan şu bilgiler tarayıcının ya da uygulamanın yerel deposunda, yalnızca senin cihazında tutulur:</p>
+    <div class="scroll"><table>
+      <tr><th>Anahtar</th><th>İçerik</th></tr>
+      <tr><td><code>tsim_prefs</code></td><td>Ses, titreşim ve hareket tercihlerin</td></tr>
+      <tr><td><code>tsim_v3</code></td><td>Yarım kalan oyuna geri dönebilmen için oda ve oyuncu kimliği</td></tr>
+      <tr><td><code>tsim_career</code></td><td>Kendi kariyer istatistiklerin</td></tr>
+      <tr><td><code>tsim_help_seen</code></td><td>"Nasıl oynanır" rehberini gördüğün bilgisi</td></tr>
+    </table></div>
+    <p>Bunları uygulamayı kaldırarak ya da tarayıcında site verilerini temizleyerek silebilirsin.</p>
+
+    <h2>5. Verilerin kimlerle paylaşıldığı ve yurt dışına aktarım</h2>
+    <p>Verilerini kimseye satmayız ve reklam amacıyla paylaşmayız. Oyunu çalıştırmak için şu hizmet sağlayıcıları (veri işleyenleri) kullanırız:</p>
     <ul>
-      <li><b>Oyuncu adı:</b> oyuna girerken yazdığın takma ad. Gerçek adını yazman gerekmez. Aynı odadaki oyuncular bu adı görür.</li>
-      <li><b>Oyun verileri:</b> oda kodu, rolün, gizli görevin, verdiğin oylar, kullandığın yetkiler ve oyunun gidişatı. Oyunun çalışması için sunucuda tutulur.</li>
-      <li><b>Liderlik tablosu:</b> bir oyun bittiğinde oyuncu adın, rolün ve o oyundaki sonucun herkese açık liderlik tablosuna yazılır.</li>
-      <li><b>Cihazında kalan veriler:</b> ses ve titreşim tercihlerin, kariyer istatistiklerin ve yarım kalan oturum bilgisi yalnızca cihazında saklanır, sunucuya gönderilmez.</li>
+      <li><b>Supabase</b> (veritabanı ve gerçek zamanlı bağlantı): oyun verileri ve liderlik tablosu. Sunucular Japonya'da (Tokyo) bulunur.</li>
+      <li><b>GitHub Pages</b> (web sitesinin barındırılması): sunucular ağırlıklı olarak ABD'dedir.</li>
+      <li><b>Google Play</b> ve <b>Apple App Store</b>: uygulamayı bu mağazalardan indirirsen, indirme ve çökme verilerini kendi politikalarına göre işlerler.</li>
     </ul>
-    <p>E-posta, telefon numarası, konum, rehber, fotoğraf ya da reklam kimliği toplamayız. Uygulama hiçbir cihaz izni istemez; yalnızca titreşim ve ekranı açık tutma özelliklerini kullanır.</p>
+    <p>Bu nedenle verilerin Türkiye dışındaki sunuculara aktarılır. Oyuna girerek bu aktarımı kabul etmiş olursun; kabul etmiyorsan lütfen oyunu kullanma. Yasal bir zorunluluk olmadıkça verilerini başka kimseyle paylaşmayız.</p>
 
-    <h2>Verilerin nerede tutulduğu</h2>
-    <p>Oyun verileri Supabase (veritabanı ve gerçek zamanlı bağlantı) üzerinde tutulur. Web sürümü GitHub Pages üzerinden sunulur. Bu hizmet sağlayıcılar, her internet hizmeti gibi, bağlantı sırasında IP adresi gibi teknik kayıtları kendi politikaları çerçevesinde işleyebilir.</p>
+    <h2>6. Saklama süresi</h2>
+    <ul>
+      <li>Oyun odaları ve içlerindeki her şey (oyuncu adları, oylar, kararlar) oluşturulduktan <b>iki gün sonra otomatik silinir</b>.</li>
+      <li>Liderlik tablosu kayıtları, sen silinmesini isteyene ya da tablo kaldırılana kadar saklanır.</li>
+      <li>Cihazındaki veriler, sen silene kadar cihazında kalır.</li>
+    </ul>
 
-    <h2>Saklama süresi</h2>
-    <p>Oyun odaları ve içlerindeki veriler (oyuncu adları, oylar, kararlar) oluşturulmalarından iki gün sonra otomatik olarak silinir. Liderlik tablosu kayıtları, silinmesi istenene kadar saklanır.</p>
+    <h2>7. Hakların</h2>
+    <p>KVKK'nın 11. maddesi ve GDPR uyarınca; verilerinin işlenip işlenmediğini öğrenme, bilgi ve kopyasını isteme, düzeltilmesini ya da silinmesini isteme, işlemeye itiraz etme ve zarara uğradıysan giderilmesini talep etme hakkına sahipsin. Talebini yukarıdaki iletişim kanalından, kullandığın oyuncu adını ve yaklaşık oyun tarihini belirterek iletebilirsin; en geç 30 gün içinde yanıtlarız. Hesap sistemi olmadığı için kayıtları yalnızca oyuncu adı üzerinden bulabiliriz.</p>
+    <p>Yanıttan memnun kalmazsan Türkiye'de Kişisel Verileri Koruma Kurulu'na, AB'de bulunduğun ülkenin veri koruma otoritesine şikâyette bulunabilirsin.</p>
 
-    <h2>Verilerinin silinmesi</h2>
-    <p>Liderlik tablosundaki kayıtlarının silinmesini istersen kullandığın oyuncu adını belirterek aşağıdaki iletişim kanalından bize yaz. Cihazındaki verileri uygulamayı kaldırarak ya da tarayıcının site verilerini temizleyerek silebilirsin.</p>
+    <h2 id="silme">8. Verilerinin silinmesi</h2>
+    <p>Liderlik tablosundaki kayıtlarının silinmesi için kullandığın oyuncu adını belirterek bize yaz. Oda verileri zaten iki gün içinde kendiliğinden silinir.</p>
 
-    <h2>Çocuklar</h2>
-    <p>Oyun 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek veri toplamaz.</p>
+    <h2>9. Çocuklar</h2>
+    <p>Oyun 13 yaşından küçüklere yönelik değildir ve onlardan bilerek veri toplamaz. 18 yaşından küçüksen oyunu velinin bilgisi dahilinde kullanmalısın. Bir çocuğun bize veri verdiğini düşünüyorsan bize yaz, kaydı sileriz.</p>
 
-    <h2>İletişim</h2>
-    <p>Sorular ve silme talepleri için: <a href="https://github.com/freedomwarriorx86/toplum-sim/issues">github.com/freedomwarriorx86/toplum-sim/issues</a></p>
+    <h2>10. Güvenlik</h2>
+    <p>Bağlantılar şifrelidir (HTTPS/WSS). Oyun hesap, parola ya da ödeme bilgisi tutmaz. Yine de hiçbir çevrim içi hizmet tam güvenlik garanti edemez; oyuncu adı alanına gizli tutmak istediğin bir bilgi yazma.</p>
 
-    <h2>Değişiklikler</h2>
-    <p>Bu politika değişirse güncel hâli bu sayfada yayımlanır ve üstteki tarih güncellenir.</p>
+    <h2>11. Değişiklikler</h2>
+    <p>Bu metin değişirse güncel hâli bu sayfada yayımlanır ve üstteki tarih güncellenir. Önemli değişiklikleri uygulama içinde de duyururuz.</p>
   </section>
 
   <hr>
   <h1 id="en" style="margin-top:28px">Privacy Policy</h1>
-  <p class="meta">Toplum Simülasyonu (Android, iOS and web) · Last updated: 11 December 2026</p>
+  <p class="meta">Toplum Simülasyonu (Android, iOS and web) · Effective: 11 December 2026</p>
 
   <section>
-    <h2>In short</h2>
-    <p>Toplum Simülasyonu is a multiplayer game played without an account. It shows no ads, uses no advertising or analytics trackers, and does not sell your data.</p>
+    <h2>1. In short</h2>
+    <p>Toplum Simülasyonu is a multiplayer game played without an account. It shows no ads, uses no advertising or analytics trackers, sets no cookies and does not sell your data. It takes only what the game needs to run: the nickname you type and your in-game moves.</p>
 
-    <h2>Data we collect</h2>
+    <h2>2. Data controller</h2>
+    <p>The developer of this game (GitHub: <a href="https://github.com/freedomwarriorx86">freedomwarriorx86</a>) is the data controller under Turkish Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR). Contact: <a href="https://github.com/freedomwarriorx86/toplum-sim/issues">github.com/freedomwarriorx86/toplum-sim/issues</a></p>
+
+    <h2>3. What we process and why</h2>
+    <div class="scroll"><table>
+      <tr><th>Data</th><th>Purpose</th><th>Legal basis</th></tr>
+      <tr><td><b>Player name</b> (a nickname you type; it need not be your real name)</td><td>Showing you to the other players at the table</td><td>Providing the service (GDPR Art. 6(1)(b), KVKK Art. 5/2-c)</td></tr>
+      <tr><td><b>Gameplay data</b> (room code, role, secret mission, votes, role actions, game state)</td><td>Running the game and syncing it between players</td><td>Providing the service</td></tr>
+      <tr><td><b>Leaderboard entry</b> (player name, role, town, result and awards for that game)</td><td>Showing the public leaderboard</td><td>Legitimate interest (GDPR Art. 6(1)(f), KVKK Art. 5/2-f); you can have it removed at any time</td></tr>
+      <tr><td><b>Technical logs</b> (IP address, request time)</td><td>Secure operation; kept automatically by hosting providers</td><td>Legitimate interest</td></tr>
+    </table></div>
+    <p>We do <b>not</b> collect email addresses, phone numbers, location, contacts, photos, device identifiers or advertising identifiers. The app requests no device permissions. We do not process special categories of data; please do not put such information in the player name field.</p>
+
+    <h2>4. Cookies and data kept on your device</h2>
+    <p>The game sets <b>no cookies</b> and loads no third-party trackers; everything, including fonts and libraries, is served from our own site. That is why we show no cookie banner. The following strictly necessary items are kept in your browser's or app's local storage, on your device only:</p>
+    <div class="scroll"><table>
+      <tr><th>Key</th><th>Contents</th></tr>
+      <tr><td><code>tsim_prefs</code></td><td>Your sound, vibration and motion preferences</td></tr>
+      <tr><td><code>tsim_v3</code></td><td>Room and player ID so you can rejoin an unfinished game</td></tr>
+      <tr><td><code>tsim_career</code></td><td>Your own career statistics</td></tr>
+      <tr><td><code>tsim_help_seen</code></td><td>Whether you have seen the how-to-play guide</td></tr>
+    </table></div>
+    <p>You can delete them by uninstalling the app or clearing site data in your browser.</p>
+
+    <h2>5. Who receives data, and international transfers</h2>
+    <p>We do not sell your data or share it for advertising. We use these service providers (processors) to run the game:</p>
     <ul>
-      <li><b>Player name:</b> the nickname you type when you join. It does not have to be your real name. Players in the same room can see it.</li>
-      <li><b>Gameplay data:</b> room code, your role, your secret mission, your votes, the role actions you use and the state of the game. This is stored on the server so the game can run.</li>
-      <li><b>Leaderboard:</b> when a game ends, your player name, role and result for that game are written to a public leaderboard.</li>
-      <li><b>Data kept on your device:</b> sound and vibration preferences, career statistics and unfinished-session details stay on your device and are not sent to the server.</li>
+      <li><b>Supabase</b> (database and realtime connection): gameplay data and the leaderboard. Servers are in Japan (Tokyo).</li>
+      <li><b>GitHub Pages</b> (website hosting): servers are mainly in the United States.</li>
+      <li><b>Google Play</b> and the <b>Apple App Store</b>: if you install from these stores, they process download and crash data under their own policies.</li>
     </ul>
-    <p>We do not collect email addresses, phone numbers, location, contacts, photos or advertising identifiers. The app requests no device permissions; it only uses vibration and keeping the screen awake.</p>
+    <p>Your data is therefore transferred to servers outside your country. By entering the game you accept this transfer; if you do not, please do not use the game. We share data with no one else unless the law requires it.</p>
 
-    <h2>Where data is stored</h2>
-    <p>Game data is stored with Supabase (database and realtime connection). The web version is served by GitHub Pages. Like any internet service, these providers may process technical logs such as IP addresses under their own policies.</p>
+    <h2>6. Retention</h2>
+    <ul>
+      <li>Game rooms and everything in them (player names, votes, decisions) are <b>deleted automatically two days</b> after they are created.</li>
+      <li>Leaderboard entries are kept until you ask for removal or the leaderboard is retired.</li>
+      <li>Data on your device stays there until you delete it.</li>
+    </ul>
 
-    <h2>Retention</h2>
-    <p>Game rooms and their contents (player names, votes, decisions) are deleted automatically two days after they are created. Leaderboard entries are kept until deletion is requested.</p>
+    <h2>7. Your rights</h2>
+    <p>Under the GDPR and Article 11 of the KVKK you may ask whether we process your data, request access or a copy, have it corrected or erased, object to processing, and claim compensation for damage. Send your request through the contact channel above with the player name you used and the approximate date of the game; we answer within 30 days. Because there are no accounts, we can only locate records by player name.</p>
+    <p>If you are not satisfied you may complain to the Turkish Personal Data Protection Board or, in the EU, to your national data protection authority.</p>
 
-    <h2>Deleting your data</h2>
-    <p>To have your leaderboard entries removed, contact us through the channel below and tell us the player name you used. You can delete data on your device by uninstalling the app or clearing the site data in your browser.</p>
+    <h2>8. Deleting your data</h2>
+    <p>To have your leaderboard entries removed, write to us with the player name you used. Room data is deleted on its own within two days.</p>
 
-    <h2>Children</h2>
-    <p>The game is not directed at children under 13 and does not knowingly collect data from them.</p>
+    <h2>9. Children</h2>
+    <p>The game is not directed at children under 13 and does not knowingly collect data from them. If you are under 18, use the game with your parent's or guardian's knowledge. If you believe a child has given us data, tell us and we will delete it.</p>
 
-    <h2>Contact</h2>
-    <p>Questions and deletion requests: <a href="https://github.com/freedomwarriorx86/toplum-sim/issues">github.com/freedomwarriorx86/toplum-sim/issues</a></p>
+    <h2>10. Security</h2>
+    <p>Connections are encrypted (HTTPS/WSS). The game stores no accounts, passwords or payment details. No online service can guarantee complete security, so do not put anything you want kept secret in the player name field.</p>
 
-    <h2>Changes</h2>
-    <p>If this policy changes, the current version will be published on this page and the date above will be updated.</p>
+    <h2>11. Changes</h2>
+    <p>If this policy changes, the current version is published on this page with a new date. We also announce significant changes in the app.</p>
   </section>
 </main>
 </body>

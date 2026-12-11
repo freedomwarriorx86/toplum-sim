@@ -6,9 +6,7 @@
 <title>Toplum Simülasyonu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F7F9F5'/%3E%3Crect x='3' y='3' width='12' height='12' fill='%23E9A91C' stroke='%2316241F' stroke-width='1.5'/%3E%3Crect x='17' y='3' width='12' height='26' fill='%232457A6' stroke='%2316241F' stroke-width='1.5'/%3E%3Crect x='3' y='17' width='12' height='12' fill='%232E8553' stroke='%2316241F' stroke-width='1.5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link href="vendor/fonts.css" rel="stylesheet">
 <style>
 :root{
   /* Düzen: tek sütunlu imar paftası. Canlı ilçe planı tek cesur öğe; lejant, kasa ve karar defteri sakin kalır. */
@@ -197,6 +195,9 @@ h2.h{font-family:var(--display);font-weight:750;font-stretch:85%;font-size:30px;
 .name-form{display:flex;flex-direction:column;gap:12px;margin-top:26px}
 .demo-entry{margin-top:16px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .demo-note{font-size:13px;color:var(--ink-3)}
+.legal-note{font-size:12px;line-height:1.45;color:var(--ink-3)}
+.legal-note a,.legal-links a{color:var(--kamu);text-decoration:underline;text-underline-offset:2px}
+.legal-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600}
 .extra-entry{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 .career{font-size:13px;color:var(--ink-2)}
 .invite-note{margin-bottom:10px;padding:10px 12px;border:1.5px dashed var(--kamu);border-radius:var(--r);font-size:14px;background:rgba(36,87,166,.06)}
@@ -601,11 +602,13 @@ body.is-demo .demo-badge{display:inline-block}
       <input class="input" type="text" id="input-name" placeholder="Masada görünecek ad" maxlength="20" autocomplete="off">
     </div>
     <button class="btn btn-ink" id="btn-next-city" type="button">Devam et</button>
+    <p class="legal-note">Devam ederek <a href="https://freedomwarriorx86.github.io/toplum-sim/terms.html" target="_blank" rel="noopener">Kullanım Koşulları</a>'nı ve <a href="https://freedomwarriorx86.github.io/toplum-sim/privacy.html" target="_blank" rel="noopener">Gizlilik Politikası</a>'nı kabul edersin; 13 yaşından büyük olduğunu onaylarsın. Adın masadaki oyunculara ve liderlik tablosunda görünür; verilerin yurt dışındaki sunucularda işlenir.</p>
   </div>
   <div class="demo-entry" id="demo-entry">
     <button class="link" id="btn-demo" type="button">Tek başına dene: botlarla demo oyun</button>
     <p class="demo-note" id="demo-note">Boş koltuklara bot oyuncular oturur, internet bağlantısı gerekmez.</p>
   </div>
+  <p class="legal-note" style="margin-top:14px">Oyundaki ilçeler, kişiler ve olaylar tümüyle kurgusaldır; gerçek kişi ve kurumlarla benzerlik tesadüftür.</p>
   <div class="extra-entry">
     <button class="link" type="button" onclick="openHelp()">Nasıl oynanır?</button>
     <button class="link" type="button" onclick="openBoard()">Liderlik tablosu</button>
@@ -916,7 +919,8 @@ body.is-demo .demo-badge{display:inline-block}
     </div>
     <div class="stack">
       <button class="btn btn-line" type="button" onclick="closeSettings();openHelp()">Nasıl oynanır?</button>
-      <a class="link" style="text-align:center" href="https://freedomwarriorx86.github.io/toplum-sim/privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a>
+      <p class="legal-links"><a href="https://freedomwarriorx86.github.io/toplum-sim/privacy.html" target="_blank" rel="noopener">Gizlilik</a><a href="https://freedomwarriorx86.github.io/toplum-sim/terms.html" target="_blank" rel="noopener">Kullanım koşulları</a><a href="https://freedomwarriorx86.github.io/toplum-sim/licenses.html" target="_blank" rel="noopener">Lisanslar</a></p>
+      <p class="legal-note" style="text-align:center">© 2026 Toplum Simülasyonu. Kurgusal bir oyundur.</p>
       <button class="btn btn-danger" type="button" id="btn-leave">Oyundan çık</button>
       <button class="btn btn-line" type="button" onclick="closeSettings()">Kapat</button>
     </div>
@@ -958,7 +962,7 @@ body.is-demo .demo-badge{display:inline-block}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="vendor/supabase.min.js"></script>
 <script>
 const SURL='https://vpgvkfnxkqrygurpqwlz.supabase.co';
 const SKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwZ3ZrZm54a3FyeWd1cnBxd2x6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5ODgwNzUsImV4cCI6MjEwOTU2NDA3NX0.CgztTg1YOdmecIAo5puCicV2QKzuxFwcxHcDQIt0kSM';
@@ -1551,9 +1555,19 @@ function goTo(id){
 window.goTo=goTo;
 
 /* ═════ GİRİŞ ═════ */
+/* Oyuncu adı süzgeci: ad herkese göründüğü için hakaret ve küfür içeren adlar kabul edilmez (Kullanım Koşulları m.3) */
+const BAD_WORDS=['orospu','orosbu','pezevenk','yarrak','yarak','amcik','amina','aminakoy','sikeyim','sikerim','siktir','sikik','gotveren','ibne','kahpe','kaltak','serefsiz','pic kurusu','gavat','surtuk','fuck','shit','bitch','nigger','nigga','faggot','cunt','whore','slut','asshole','hitler','nazi'];
+const BAD_WHOLE=['sik','got','amk','aq','mk','oc','pic','sg'];
+function badName(name){
+  const n=name.toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u')
+    .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/[@]/g,'a').replace(/[$]/g,'s');
+  const flat=n.replace(/[^a-z]/g,''),words=n.split(/[^a-z]+/).filter(Boolean);
+  return BAD_WORDS.some(w=>flat.includes(w.replace(/ /g,'')))||words.some(w=>BAD_WHOLE.includes(w));
+}
 $('btn-next-city').onclick=()=>{
-  const name=$('input-name').value.trim();
+  const name=$('input-name').value.trim().replace(/\s+/g,' ');
   if(!name){toast('Önce adını yaz. Diğer oyuncular seni bu adla görecek.','error');$('input-name').focus();return}
+  if(badName(name)){toast('Bu ad kullanılamaz. Hakaret içermeyen başka bir ad seç.','error');$('input-name').focus();return}
   if(!sb&&!DEMO){toast('Sunucuya bağlanılamadı. Botlarla demo oyunu deneyebilirsin.','error');return}
   S.playerName=name;$('mode-name').textContent=name;
   if(DEMO){S.mode='create';goTo('s-city')}
