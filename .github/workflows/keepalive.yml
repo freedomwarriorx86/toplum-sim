@@ -1,0 +1,13 @@
+# Supabase ücretsiz planı bir hafta istek gelmezse projeyi duraklatır. Günde bir kez küçük bir okuma yapar.
+# Not: GitHub, depoda 60 gün hiç etkinlik olmazsa zamanlanmış işleri kapatır.
+name: Supabase keepalive
+on:
+  schedule: [{ cron: '23 5 * * *' }]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -m 30 "https://vpgvkfnxkqrygurpqwlz.supabase.co/rest/v1/secret_missions?select=code&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwZ3ZrZm54a3FyeWd1cnBxd2x6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5ODgwNzUsImV4cCI6MjEwOTU2NDA3NX0.CgztTg1YOdmecIAo5puCicV2QKzuxFwcxHcDQIt0kSM" | head -c 200

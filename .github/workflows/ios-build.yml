@@ -1,0 +1,22 @@
+# iOS projesinin derlendiğini doğrular (imzasız, simülatör için). Mağazaya yükleme Xcode'dan yapılır.
+name: iOS build check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios/**', 'index.html', 'capacitor.config.json', 'package.json', '.github/workflows/ios-build.yml']
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: python3 build.py --app
+      - run: npx cap sync ios
+      - run: xcodebuild -version
+      - name: Build for simulator
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40

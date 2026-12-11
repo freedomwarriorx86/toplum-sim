@@ -5,3 +5,4 @@ __pycache__/
 dist/prod/
 dist/app/
 node_modules/
+dist/release/

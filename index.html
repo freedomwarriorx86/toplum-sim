@@ -916,6 +916,7 @@ body.is-demo .demo-badge{display:inline-block}
     </div>
     <div class="stack">
       <button class="btn btn-line" type="button" onclick="closeSettings();openHelp()">Nasıl oynanır?</button>
+      <a class="link" style="text-align:center" href="https://freedomwarriorx86.github.io/toplum-sim/privacy.html" target="_blank" rel="noopener">Gizlilik politikası</a>
       <button class="btn btn-danger" type="button" id="btn-leave">Oyundan çık</button>
       <button class="btn btn-line" type="button" onclick="closeSettings()">Kapat</button>
     </div>
@@ -932,6 +933,14 @@ body.is-demo .demo-badge{display:inline-block}
     <p class="d" id="help-body">—</p>
     <div class="help-dots" id="help-dots"></div>
     <div class="help-nav"><button class="btn btn-line" type="button" id="help-prev">Geri</button><button class="btn btn-ink" type="button" id="help-next">İleri</button></div>
+  </div>
+</div>
+<div class="card-overlay" id="update-overlay">
+  <div class="mission-modal help-modal" role="alertdialog" aria-modal="true" aria-labelledby="update-title">
+    <div class="card-kind"><span>Güncelleme gerekli</span></div>
+    <div class="t" id="update-title">Yeni sürüm çıktı</div>
+    <p class="d">Oyunun kuralları güncellendi. Bu sürümle kurulan odalar yeni sürümdeki oyuncularla uyumlu değil. Devam etmek için uygulamayı güncelle.</p>
+    <div class="stack" style="margin-top:16px"><button class="btn btn-ink" type="button" id="update-btn">Mağazada güncelle</button></div>
   </div>
 </div>
 <div class="net-bar" id="net-bar" role="status">İnternet bağlantısı yok. Bağlantı gelince masa kendini günceller.</div>
@@ -1395,6 +1404,20 @@ async function keepAwake(on){
   }catch(e){}
 }
 const INVITE_BASE='https://freedomwarriorx86.github.io/toplum-sim/';
+/* Sürüm kapısı: kurallar değişince eski uygulama yeni odalarla uyumsuz kalır. Uygulama açılışta sitedeki version.json'a bakar;
+   kendi sürümü min değerinden küçükse oyuna sokmaz, mağazaya yönlendirir. Web sürümü her zaman günceldir, kontrol etmez. */
+const APP_BUILD=3;
+const STORE_URL={android:'https://play.google.com/store/apps/details?id=io.github.freedomwarriorx86.toplumsim',ios:''};
+async function versionGate(){
+  if(!NATIVE)return;
+  try{
+    const r=await fetch(INVITE_BASE+'version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const v=await r.json();if(!(v.min>APP_BUILD))return;
+    const url=(v.store&&v.store[CAP.getPlatform()])||STORE_URL[CAP.getPlatform()]||INVITE_BASE;
+    $('update-btn').onclick=()=>{window.open(url,'_system')};
+    $('update-overlay').classList.add('open');
+  }catch(e){}
+}
 window.shareCode=async function(){
   if(!S.roomCode)return;
   const c=CITIES[S.selectedCity]||CITIES.karadut,url=`${INVITE_BASE}?kod=${S.roomCode}`;
@@ -1430,6 +1453,7 @@ window.addEventListener('offline',()=>setNet(false));
 /* Android geri tuşu: önce açık pencereyi kapatır, sonra bir önceki ekrana döner, oyundayken çıkış onayını açar */
 if(NATIVE)plug('App')?.addListener('backButton',()=>{
   const open=[...document.querySelectorAll('.card-overlay.open')].pop();
+  if(open?.id==='update-overlay'){plug('App').exitApp();return}
   if(open){
     if(open.id==='card-overlay'){if(!$('stamp').classList.contains('hit'))closeCard()}
     else if(open.id==='settings-overlay')closeSettings();
@@ -2560,7 +2584,7 @@ window.addEventListener('DOMContentLoaded',async()=>{
     $('invite-note').hidden=false;$('invite-note').innerHTML=`<b>${esc(kod)}</b> kodlu odaya davet edildin. Adını yaz, doğrudan masaya otur.`;
     $('btn-next-city').textContent='Odaya katıl';
   }
-  renderCareer();
+  renderCareer();versionGate();
   const ok=await restoreSess();
   initSettings();
   if(!ok){goTo('s-name');requestAnimationFrame(()=>animatePlan($('hero-plan'),'karadut',CITIES.karadut.start,1600))}
