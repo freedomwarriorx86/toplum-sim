@@ -52,3 +52,7 @@ Gradle 8.14 JDK 25 ile çalışmaz, JDK 21 kullan.
 ## Lisans
 
 Tüm hakları saklıdır; açık kaynak değildir. Bkz. [`LICENSE`](LICENSE), üçüncü taraf bileşenler için [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md), hukuki durum için [`LEGAL.md`](LEGAL.md).
+
+## Geliştirenler
+
+[freedomwarriorx86](https://github.com/freedomwarriorx86), Claude ile birlikte.
