@@ -7,7 +7,7 @@ uygulamayı mağazalarda yayımlamadan önce bir avukata (tercihen KVKK ve bili�
 
 | Belge | Nerede | Neye karşı korur |
 |---|---|---|
-| Lisans (tüm hakları saklıdır) | [`LICENSE`](LICENSE) | Kodun, kart metinlerinin ve tasarımın izinsiz kopyalanması. Depo herkese açık ama açık kaynak değil. |
+| Lisans (MIT, 2026-12-18 itibarıyla; geçici, değiştirilecek) | [`LICENSE`](LICENSE) | Herkes kodu, kart metinlerini ve tasarımı telif bildirimini koruyarak kopyalayıp dağıtabilir. MIT ile alınmış kopyalar, lisans sonradan değişse de MIT kalır. |
 | Üçüncü taraf bildirimleri | [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md), `vendor/licenses/`, [licenses.html](https://freedomwarriorx86.github.io/toplum-sim/licenses.html) | Kullandığımız yazı tipleri (OFL) ve kütüphanelerin (MIT, Apache) lisans şartlarını yerine getirir. |
 | Gizlilik politikası ve KVKK aydınlatma metni (TR + EN) | [privacy.html](https://freedomwarriorx86.github.io/toplum-sim/privacy.html) | KVKK m.10, GDPR m.13, mağaza zorunlulukları. |
 | Kullanım koşulları (TR + EN) | [terms.html](https://freedomwarriorx86.github.io/toplum-sim/terms.html) | Kurgusallık beyanı, kullanım kuralları, garanti reddi, sorumluluk sınırı, fikri mülkiyet, uygulanacak hukuk. |

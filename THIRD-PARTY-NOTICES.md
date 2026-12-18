@@ -1,6 +1,6 @@
 # Üçüncü taraf bildirimleri / Third-party notices
 
-Toplum Simülasyonu'nun kendi kodu ve içeriği [LICENSE](LICENSE) dosyasındaki koşullara tabidir (tüm hakları saklıdır).
+Toplum Simülasyonu'nun kendi kodu ve içeriği [LICENSE](LICENSE) dosyasındaki koşullara tabidir (MIT lisansı).
 Aşağıdaki bileşenler oyunla birlikte dağıtılır ve kendi lisanslarına tabidir. Lisans metinlerinin tamamı `vendor/licenses/` klasöründedir.
 
 | Bileşen | Ne için | Lisans | Kaynak | Lisans metni |
