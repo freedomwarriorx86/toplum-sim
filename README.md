@@ -1,5 +1,11 @@
 # Toplum Simülasyonu
 
+**[Botlu demoyu oyna / Play the demo with bots](https://freedomwarriorx86.github.io/toplum-sim/?demo)**
+
+![Toplum Simülasyonu giriş ekranı](docs/toplum-sim.jpg)
+
+> **In English:** a real-time strategy game for 2–6 players who run a fictional Turkish district together. Each round brings a crisis, everyone votes in secret, and each player has a hidden goal. Built with plain JavaScript and Supabase, and packaged for Android with Capacitor. The game and the notes below are in Turkish.
+
 Kurgusal bir Türk ilçesinde geçen, 2–6 kişilik, gerçek zamanlı sosyoekonomik strateji oyunu.
 Vanilla JS, tek dosya (`index.html`) + Supabase (veritabanı ve gerçek zamanlı senkron).
 
